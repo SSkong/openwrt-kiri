@@ -68,10 +68,22 @@ msgstr ""
 msgid "Cannot connect to API socket"
 msgstr ""
 
+msgid "Cannot list container files"
+msgstr ""
+
+msgid "Cannot read IP from network.lan; select \"all interfaces\" or specify an IP"
+msgstr ""
+
 msgid "Cannot read diagnostics"
 msgstr ""
 
 msgid "Cannot read engine status"
+msgstr ""
+
+msgid "Cannot read events"
+msgstr ""
+
+msgid "Cannot run docker compose"
 msgstr ""
 
 msgid "Check the data disk, kernel capabilities and service logs; run preflight on the Diagnostics page."
@@ -92,6 +104,9 @@ msgstr ""
 msgid "Compose"
 msgstr ""
 
+msgid "Container created but failed to start: "
+msgstr ""
+
 msgid "Container created"
 msgstr ""
 
@@ -99,6 +114,9 @@ msgid "Container details"
 msgstr ""
 
 msgid "Container does not exist"
+msgstr ""
+
+msgid "Container name is required"
 msgstr ""
 
 msgid "Container"
@@ -123,6 +141,9 @@ msgid "Created"
 msgstr ""
 
 msgid "Created: "
+msgstr ""
+
+msgid "Data root filesystem"
 msgstr ""
 
 msgid "Data root"
@@ -191,6 +212,12 @@ msgstr ""
 msgid "Enable IPv6"
 msgstr ""
 
+msgid "Engine API"
+msgstr ""
+
+msgid "Engine did not return container ID"
+msgstr ""
+
 msgid "Engine disabled"
 msgstr ""
 
@@ -227,7 +254,19 @@ msgstr ""
 msgid "Events unavailable."
 msgstr ""
 
+msgid "Failed to create directory"
+msgstr ""
+
+msgid "Failed to write UCI"
+msgstr ""
+
+msgid "Failed to write template"
+msgstr ""
+
 msgid "Failed"
+msgstr ""
+
+msgid "File too large (>1MB)"
 msgstr ""
 
 msgid "Files"
@@ -254,13 +293,73 @@ msgstr ""
 msgid "Image layers"
 msgstr ""
 
+msgid "Image name is required"
+msgstr ""
+
 msgid "Image name must not be empty"
+msgstr ""
+
+msgid "Image pull failed: "
 msgstr ""
 
 msgid "Image ready: "
 msgstr ""
 
 msgid "Image"
+msgstr ""
+
+msgid "Invalid CPU limit"
+msgstr ""
+
+msgid "Invalid PIDs limit"
+msgstr ""
+
+msgid "Invalid bind mode (lan/all/loopback)"
+msgstr ""
+
+msgid "Invalid bridge subnet"
+msgstr ""
+
+msgid "Invalid container ID"
+msgstr ""
+
+msgid "Invalid data root"
+msgstr ""
+
+msgid "Invalid environment variable format"
+msgstr ""
+
+msgid "Invalid gateway"
+msgstr ""
+
+msgid "Invalid image ID"
+msgstr ""
+
+msgid "Invalid memory limit"
+msgstr ""
+
+msgid "Invalid mount format"
+msgstr ""
+
+msgid "Invalid network ID"
+msgstr ""
+
+msgid "Invalid path"
+msgstr ""
+
+msgid "Invalid port mapping format"
+msgstr ""
+
+msgid "Invalid project name"
+msgstr ""
+
+msgid "Invalid restart policy"
+msgstr ""
+
+msgid "Invalid socket path"
+msgstr ""
+
+msgid "Invalid subnet"
 msgstr ""
 
 msgid "Isolated"
@@ -368,10 +467,16 @@ msgstr ""
 msgid "Network created"
 msgstr ""
 
+msgid "Network name is required"
+msgstr ""
+
 msgid "Network"
 msgstr ""
 
 msgid "New Project"
+msgstr ""
+
+msgid "No compose file found in this directory"
 msgstr ""
 
 msgid "No compose projects found under the scan directories."
@@ -408,6 +513,9 @@ msgid "Not available for a stopped container"
 msgstr ""
 
 msgid "Not running"
+msgstr ""
+
+msgid "Nothing to update"
 msgstr ""
 
 msgid "Offline"
@@ -468,6 +576,9 @@ msgid "Ports"
 msgstr ""
 
 msgid "Private registry"
+msgstr ""
+
+msgid "Project already exists"
 msgstr ""
 
 msgid "Project name (under /opt, /root, /srv)"
@@ -635,6 +746,9 @@ msgstr ""
 msgid "Subnet"
 msgstr ""
 
+msgid "System clock"
+msgstr ""
+
 msgid "Tags"
 msgstr ""
 
@@ -656,6 +770,15 @@ msgstr ""
 msgid "Unix socket only; never switch to TCP."
 msgstr ""
 
+msgid "Unknown container operation"
+msgstr ""
+
+msgid "Unknown prune type"
+msgstr ""
+
+msgid "Unknown service action"
+msgstr ""
+
 msgid "Up"
 msgstr ""
 
@@ -674,6 +797,9 @@ msgstr ""
 msgid "Volume created"
 msgstr ""
 
+msgid "Volume name is required"
+msgstr ""
+
 msgid "Volume name must not be empty"
 msgstr ""
 
@@ -683,16 +809,31 @@ msgstr ""
 msgid "Volumes"
 msgstr ""
 
+msgid "Write failed"
+msgstr ""
+
 msgid "[ip:]host:container[/tcp|udp]; empty ip uses the binding scope below"
 msgstr ""
 
 msgid "blobs + layers"
 msgstr ""
 
+msgid "cgroup v2 (cpu/memory/pids)"
+msgstr ""
+
 msgid "compose.yaml"
 msgstr ""
 
+msgid "daemon.json write failed; image acceleration will not take effect until engine restart"
+msgstr ""
+
 msgid "docker run command (auto-parse)"
+msgstr ""
+
+msgid "fw4 forward rules"
+msgstr ""
+
+msgid "fw4 include"
 msgstr ""
 
 msgid "includes default kiri0"
@@ -704,8 +845,14 @@ msgstr ""
 msgid "internal (containers can reach only their own network)"
 msgstr ""
 
+msgid "overlayfs"
+msgstr ""
+
 msgid "privileged (same as router root; careful)"
 msgstr ""
 
 msgid "privileged is disabled in settings"
+msgstr ""
+
+msgid "seccomp filter"
 msgstr ""

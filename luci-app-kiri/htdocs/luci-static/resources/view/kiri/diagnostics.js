@@ -60,7 +60,7 @@ return view.extend({
 				api.service('restart').then(function() {
 					kui.notify(_('Engine restart triggered'));
 					window.setTimeout(function() { window.location.reload(); }, 2500);
-				}).catch(function(e) { kui.notify(e.message, 'error'); });
+				}).catch(function(e) { kui.notify(_(e.message), 'error'); });
 			}),
 			kui.button(_('View service logs'), 'cbi-button-neutral', function() {
 				window.location.href = L.url('admin/status/logs');

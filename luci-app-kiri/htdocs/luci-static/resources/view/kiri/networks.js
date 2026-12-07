@@ -41,7 +41,7 @@ return view.extend({
 						document.getElementById('kiri-n-ipv6').checked
 					).then(function() {
 						kui.closeModal(); kui.notify(_('Network created')); kui.reloadSoon();
-					}).catch(function(e) { kui.notify(e.message, 'error'); });
+					}).catch(function(e) { kui.notify(_(e.message), 'error'); });
 				})
 			]);
 			kui.modal(_('Create Network'), [ form, foot ]);
@@ -75,7 +75,7 @@ return view.extend({
 						if (!kui.confirm(_('Remove network ') + n.Name + '？')) return;
 						api.networkRemove(n.Id).then(function() {
 							kui.notify(_('Deleted')); kui.reloadSoon();
-						}).catch(function(e) { kui.notify(e.message, 'error'); });
+						}).catch(function(e) { kui.notify(_(e.message), 'error'); });
 					})
 			];
 		});

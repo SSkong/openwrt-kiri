@@ -60,7 +60,7 @@ return view.extend({
 						kui.closeModal();
 						kui.notify(_('Created: ') + name);
 						window.location.reload();
-					}).catch(function(e) { kui.notify(e.message, 'error'); });
+					}).catch(function(e) { kui.notify(_(e.message), 'error'); });
 				})
 			]);
 			kui.modal(_('New Project'), [ form, foot ]);
@@ -68,7 +68,7 @@ return view.extend({
 
 		function editFile(dir) {
 			api.compose.edit.read(dir).then(function(r) {
-				if (r.error) { kui.notify(r.error, 'error'); return; }
+				if (r.error) { kui.notify(_(r.error), 'error'); return; }
 				var form = E('div', { class: 'kiri-form' }, [
 					E('label', {}, _('compose.yaml')),
 					E('div', {}, E('textarea', {
@@ -81,11 +81,11 @@ return view.extend({
 						api.compose.edit.save(dir, document.getElementById('kiri-compose-text').value).then(function() {
 							kui.closeModal();
 							kui.notify(_('Saved'));
-						}).catch(function(e) { kui.notify(e.message, 'error'); });
+						}).catch(function(e) { kui.notify(_(e.message), 'error'); });
 					})
 				]);
 				kui.modal(_('Edit: ') + dir, [ form, foot ]);
-			}).catch(function(e) { kui.notify(e.message, 'error'); });
+			}).catch(function(e) { kui.notify(_(e.message), 'error'); });
 		}
 
 		// events timeline (bounded docker events poll)
@@ -110,7 +110,7 @@ return view.extend({
 			run.then(function(r) {
 				kui.notify(_('Done: ') + op);
 				showDetail(dir, r.out || '');
-			}).catch(function(e) { kui.notify(e.message, 'error'); });
+			}).catch(function(e) { kui.notify(_(e.message), 'error'); });
 		}
 
 		function showDetail(dir, prefill) {
@@ -129,7 +129,7 @@ return view.extend({
 				}
 			}).catch(function(e) {
 				svcBox.innerHTML = '';
-				svcBox.appendChild(kui.errBox(e.message));
+				svcBox.appendChild(kui.errBox(_(e.message)));
 			});
 			kui.modal(_('Project: ') + dir, [ svcBox, E('h3', {}, _('Output')), out ]);
 		}

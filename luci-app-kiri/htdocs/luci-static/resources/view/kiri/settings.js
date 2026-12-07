@@ -50,7 +50,7 @@ return view.extend({
 				api.setEnabled(on ? '1' : '0').then(function() {
 					kui.notify(on ? _('Engine started') : _('Engine stopped'));
 				window.setTimeout(function() { window.location.reload(); }, 800);
-			}).catch(function(e) { kui.notify(e.message, 'error'); });
+			}).catch(function(e) { kui.notify(_(e.message), 'error'); });
 			});
 		}
 
@@ -106,7 +106,7 @@ return view.extend({
 			};
 			api.settingsSet(spec).then(function() {
 				kui.notify(_('Saved. Restart the engine to apply data root/socket/daemon.json.'));
-			}).catch(function(e) { kui.notify(e.message, 'error'); });
+			}).catch(function(e) { kui.notify(_(e.message), 'error'); });
 		}
 
 		wrap.appendChild(form);
@@ -117,7 +117,7 @@ return view.extend({
 				api.service('restart').then(function() {
 					kui.notify(_('Engine restart triggered'));
 					window.setTimeout(function() { window.location.reload(); }, 2500);
-				}).catch(function(e) { kui.notify(e.message, 'error'); });
+				}).catch(function(e) { kui.notify(_(e.message), 'error'); });
 			})
 		]));
 

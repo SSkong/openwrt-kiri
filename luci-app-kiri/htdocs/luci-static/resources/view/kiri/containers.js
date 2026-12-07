@@ -58,7 +58,7 @@ return view.extend({
 			api.action(id, op, '10', force, volumes).then(function() {
 				kui.notify(_('Done: ') + op);
 				kui.reloadSoon();
-			}).catch(function(e) { kui.notify(e.message, 'error'); });
+			}).catch(function(e) { kui.notify(_(e.message), 'error'); });
 		}
 
 		function actionButtons(c) {
@@ -314,7 +314,7 @@ return view.extend({
 						kui.closeModal();
 						kui.notify(_('Container created'));
 						kui.reloadSoon();
-					}).catch(function(e) { kui.notify(e.message, 'error'); });
+					}).catch(function(e) { kui.notify(_(e.message), 'error'); });
 				})
 			]);
 
@@ -378,7 +378,7 @@ function renderDetail(id) {
 		api.action(id, op, '10', true, false).then(function() {
 			kui.notify(_('Done: ') + op);
 			if (op === 'remove') window.location.href = L.url('admin/services/kiri/containers');
-		}).catch(function(e) { kui.notify(e.message, 'error'); });
+		}).catch(function(e) { kui.notify(_(e.message), 'error'); });
 	}
 
 	function showLimits() {
@@ -401,7 +401,7 @@ function renderDetail(id) {
 					kui.closeModal();
 					kui.notify(_('Limits updated'));
 					window.setTimeout(function() { window.location.reload(); }, 800);
-				}).catch(function(e) { kui.notify(e.message, 'error'); });
+				}).catch(function(e) { kui.notify(_(e.message), 'error'); });
 			})
 		]);
 		kui.modal(_('Adjust limits'), [ form, foot ]);
@@ -411,7 +411,7 @@ function renderDetail(id) {
 		var out = E('pre', { class: 'kiri-log' }, _('Reading...'));
 		var list = E('div', { class: 'kiri-card' });
 		api.compose.archive.list(id, path).then(function(r) {
-			if (r.error) { list.appendChild(kui.errBox(r.error)); }
+			if (r.error) { list.appendChild(kui.errBox(_(r.error))); }
 			else {
 				var rows = (r.entries || []).map(function(e) {
 					return [
@@ -430,7 +430,7 @@ function renderDetail(id) {
 				}
 				out.textContent = 'path: ' + r.path;
 			}
-		}).catch(function(e) { list.appendChild(kui.errBox(e.message)); });
+		}).catch(function(e) { list.appendChild(kui.errBox(_(e.message))); });
 		function parentPath(p) {
 			var i = p.lastIndexOf('/');
 			return i <= 0 ? '/' : p.substring(0, i);
@@ -517,7 +517,7 @@ function renderDetail(id) {
 		}, 2000);
 		window.addEventListener('beforeunload', function() { window.clearInterval(timer); });
 	}).catch(function(e) {
-		wrap.appendChild(kui.errBox(e.message));
+		wrap.appendChild(kui.errBox(_(e.message)));
 	});
 
 	return wrap;

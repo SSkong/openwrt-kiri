@@ -23,13 +23,13 @@ return view.extend({
 				if (!name) { kui.notify(_('Volume name must not be empty'), 'warning'); return; }
 				api.volumeCreate(name).then(function() {
 					kui.notify(_('Volume created')); kui.reloadSoon();
-				}).catch(function(e) { kui.notify(e.message, 'error'); });
+				}).catch(function(e) { kui.notify(_(e.message), 'error'); });
 			}),
 			E('div', { class: 'spacer' }),
 			kui.button(_('Prune unused volumes'), 'cbi-button-reset', function() {
 				if (!kui.confirm(_('Remove all volumes not used by containers?'))) return;
 				api.volumePrune().then(function() { kui.notify(_('Pruned')); kui.reloadSoon(); })
-					.catch(function(e) { kui.notify(e.message, 'error'); });
+					.catch(function(e) { kui.notify(_(e.message), 'error'); });
 			}),
 			kui.button(_('Refresh'), 'cbi-button-action', function() { window.location.reload(); })
 		]));
@@ -51,7 +51,7 @@ return view.extend({
 					if (!kui.confirm(_('Remove volume ') + v.Name + '？此操作不可恢复。')) return;
 					api.volumeRemove(v.Name, true).then(function() {
 						kui.notify(_('Deleted')); kui.reloadSoon();
-					}).catch(function(e) { kui.notify(e.message, 'error'); });
+					}).catch(function(e) { kui.notify(_(e.message), 'error'); });
 				})
 			];
 		});

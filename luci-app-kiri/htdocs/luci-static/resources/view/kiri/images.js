@@ -27,8 +27,8 @@ return view.extend({
 				kui.notify(_('Image ready: ') + ((r && r.image) || image));
 				window.setTimeout(function() { window.location.reload(); }, 800);
 			}).catch(function(e) {
-				out.textContent = e.message;
-				kui.notify(e.message, 'error');
+				out.textContent = _(e.message);
+				kui.notify(_(e.message), 'error');
 			});
 		}
 
@@ -40,7 +40,7 @@ return view.extend({
 			kui.button(_('Prune unused images'), 'cbi-button-reset', function() {
 				if (!kui.confirm(_('Remove all images not used by containers?'))) return;
 				api.imagePrune().then(function() { kui.notify(_('Pruned')); kui.reloadSoon(); })
-					.catch(function(e) { kui.notify(e.message, 'error'); });
+					.catch(function(e) { kui.notify(_(e.message), 'error'); });
 			}),
 			kui.button(_('Refresh'), 'cbi-button-action', function() { window.location.reload(); })
 		]));
@@ -63,7 +63,7 @@ return view.extend({
 					if (!kui.confirm(_('Remove image ') + im.name + '？')) return;
 					api.imageRemove(im.id, true).then(function() {
 						kui.notify(_('Deleted')); kui.reloadSoon();
-					}).catch(function(e) { kui.notify(e.message, 'error'); });
+					}).catch(function(e) { kui.notify(_(e.message), 'error'); });
 				})
 			];
 		});
