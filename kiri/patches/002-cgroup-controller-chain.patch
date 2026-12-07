@@ -1,0 +1,40 @@
+From: OpenWrt Kiri maintainers <dev@example.com>
+Subject: [PATCH] cgroup: enable controllers down the whole hierarchy
+
+containers_cgroup enabled the controllers only on the kiri cgroup and its
+direct parent.  A subtree_control write only takes effect when the
+controllers are already available in that cgroup (handed down by its
+parent), so on hosts where kiri sits deep (OpenWrt/procd:
+/sys/fs/cgroup/services/<svc>/instanceN/kiri) the parent never received
+them, the writes failed silently and container cgroups never got
+memory.current / pids.current — stats reported zeros for memory and
+PIDs on running containers.  Walk from kiri up to the cgroup root and
+enable the controllers on every level so the delegation cascades.
+---
+--- a/crates/kiri-init/src/linux/mod.rs	2026-12-06 16:32:34.639734971 +0800
++++ b/crates/kiri-init/src/linux/mod.rs	2026-12-06 16:32:34.662048095 +0800
+@@ -677,10 +677,20 @@
+ /// stays, and every container start then failed with ENOENT.
+ pub fn containers_cgroup(kiri: &std::path::Path) {
+     let _ = std::fs::create_dir(kiri);
+-    let Some(base) = kiri.parent() else { return };
+-    for c in ["+cpu", "+memory", "+pids", "+cpuset", "+io"] {
+-        let _ = std::fs::write(base.join("cgroup.subtree_control"), c);
+-        let _ = std::fs::write(kiri.join("cgroup.subtree_control"), c);
++    // Enable the controllers on every level from kiri up to the cgroup root.
++    // A subtree_control write only takes effect when the controllers are
++    // already available in that cgroup (handed down by its parent), so
++    // enabling only kiri and its parent silently fails on hosts where kiri
++    // sits deep (OpenWrt/procd: /sys/fs/cgroup/services/<svc>/instanceN/
++    // kiri) — containers then never see memory.current / pids.current and
++    // stats report zeros.  Walking up hands the controllers through each
++    // level.
++    let mut dir = kiri.to_path_buf();
++    loop {
++        let _ = std::fs::write(dir.join("cgroup.subtree_control"), "+cpu +memory +pids +cpuset +io");
++        let Some(parent) = dir.parent() else { break };
++        if !parent.join("cgroup.controllers").exists() { break }
++        dir = parent.to_path_buf();
+     }
+ }
+ 

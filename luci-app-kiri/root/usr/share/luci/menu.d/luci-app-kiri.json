@@ -1,0 +1,124 @@
+{
+	"admin/services/kiri": {
+		"title": "Kiri",
+		"order": 60,
+		"action": {
+			"type": "firstchild"
+		},
+		"depends": {
+			"acl": [
+				"luci-app-kiri"
+			],
+			"uci": {
+				"kiri": true
+			},
+			"fs": {
+				"/usr/bin/kiri": "executable"
+			}
+		}
+	},
+	"admin/services/kiri/overview": {
+		"title": "概览",
+		"order": 10,
+		"action": {
+			"type": "view",
+			"path": "kiri/overview"
+		},
+		"depends": {
+			"acl": [
+				"luci-app-kiri"
+			]
+		}
+	},
+	"admin/services/kiri/containers": {
+		"title": "容器",
+		"order": 20,
+		"action": {
+			"type": "view",
+			"path": "kiri/containers"
+		},
+		"depends": {
+			"acl": [
+				"luci-app-kiri"
+			]
+		}
+	},
+	"admin/services/kiri/images": {
+		"title": "镜像",
+		"order": 30,
+		"action": {
+			"type": "view",
+			"path": "kiri/images"
+		},
+		"depends": {
+			"acl": [
+				"luci-app-kiri"
+			]
+		}
+	},
+	"admin/services/kiri/networks": {
+		"title": "网络",
+		"order": 40,
+		"action": {
+			"type": "view",
+			"path": "kiri/networks"
+		},
+		"depends": {
+			"acl": [
+				"luci-app-kiri"
+			]
+		}
+	},
+	"admin/services/kiri/volumes": {
+		"title": "存储卷",
+		"order": 50,
+		"action": {
+			"type": "view",
+			"path": "kiri/volumes"
+		},
+		"depends": {
+			"acl": [
+				"luci-app-kiri"
+			]
+		}
+	},
+	"admin/services/kiri/settings": {
+		"title": "设置",
+		"order": 60,
+		"action": {
+			"type": "view",
+			"path": "kiri/settings"
+		},
+		"depends": {
+			"acl": [
+				"luci-app-kiri"
+			]
+		}
+	},
+	"admin/services/kiri/diagnostics": {
+		"title": "诊断",
+		"order": 70,
+		"action": {
+			"type": "view",
+			"path": "kiri/diagnostics"
+		},
+		"depends": {
+			"acl": [
+				"luci-app-kiri"
+			]
+		}
+	},
+	"admin/services/kiri/compose": {
+		"title": "Compose",
+		"order": 50,
+		"action": {
+			"type": "view",
+			"path": "kiri/compose"
+		},
+		"depends": {
+			"acl": [
+				"luci-app-kiri"
+			]
+		}
+	}
+}

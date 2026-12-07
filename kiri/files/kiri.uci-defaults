@@ -1,0 +1,5 @@
+#!/bin/sh
+# First-install only.  Do not create /mnt/kiri here: if it is not a real
+# mount, the init script must refuse to start rather than write images to
+# the OpenWrt overlay.
+exit 0

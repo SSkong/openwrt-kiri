@@ -1,0 +1,714 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: luci-app-kiri\n"
+"Report-Msgid-Bugs-To: \n"
+"Language: zh_Hans\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"PO-Revision-Date: 2026-12-04 18:10:00+0800\n"
+"Last-Translator: TeleAgent <dev@example.com>\n"
+"Language-Team: Chinese (Simplified)\n"
+
+msgid " "
+msgstr " 个"
+
+msgid " containers"
+msgstr " 个容器"
+
+msgid "API socket"
+msgstr "API socket"
+
+msgid "API version"
+msgstr "API 版本"
+
+msgid "Actions"
+msgstr "操作"
+
+msgid "Adjust limits"
+msgstr "调整限制"
+
+msgid "Advanced options"
+msgstr "高级选项"
+
+msgid "Advanced"
+msgstr "高级"
+
+msgid "All checks passed."
+msgstr "所有检查通过。"
+
+msgid "All interfaces (includes WAN; careful)"
+msgstr "所有接口（含 WAN，慎用）"
+
+msgid "Allow privileged / host options in the create form"
+msgstr "在创建表单中允许 privileged / host 相关选项"
+
+msgid "Apply"
+msgstr "应用"
+
+msgid "Audit log (last 200 write operations)"
+msgstr "操作审计（最近 200 条写操作）"
+
+msgid "Back to containers"
+msgstr "返回容器列表"
+
+msgid "Back"
+msgstr "返回"
+
+msgid "Binding Scope"
+msgstr "绑定范围"
+
+msgid "CPU / memory"
+msgstr "CPU / 内存"
+
+msgid "CPU limit"
+msgstr "CPU 限制"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Cannot connect to API socket"
+msgstr "无法连接 API socket"
+
+msgid "Cannot read diagnostics"
+msgstr "无法读取诊断信息"
+
+msgid "Cannot read engine status"
+msgstr "无法读取引擎状态"
+
+msgid "Check the data disk, kernel capabilities and service logs; run preflight on the Diagnostics page."
+msgstr "请检查数据盘、内核能力与服务日志；可在“诊断”页运行 preflight。"
+
+msgid "Check"
+msgstr "检查项"
+
+msgid "Checks kernel capabilities, data disk, cgroup, seccomp and fw4 rules. All should pass before release."
+msgstr "检查内核能力、数据盘、cgroup、seccomp 与 fw4 放行规则。发布前应全部通过。"
+
+msgid "Close"
+msgstr "关闭"
+
+msgid "Command"
+msgstr "命令"
+
+msgid "Compose"
+msgstr "Compose"
+
+msgid "Container created"
+msgstr "容器已创建"
+
+msgid "Container details"
+msgstr "容器详情"
+
+msgid "Container does not exist"
+msgstr "容器不存在"
+
+msgid "Container"
+msgstr "容器"
+
+msgid "Containers"
+msgstr "容器数"
+
+msgid "Create Container"
+msgstr "创建容器"
+
+msgid "Create Network"
+msgstr "创建网络"
+
+msgid "Create Volume"
+msgstr "创建卷"
+
+msgid "Create"
+msgstr "创建"
+
+msgid "Created"
+msgstr "创建时间"
+
+msgid "Created: "
+msgstr "已创建："
+
+msgid "Data root"
+msgstr "数据目录"
+
+msgid "Data root, socket, registry mirrors and default resource limits. Restart the engine after saving."
+msgstr "修改数据目录、socket、镜像加速与默认资源限制。保存后需重启引擎生效。"
+
+msgid "Default CPU limit"
+msgstr "默认 CPU 限制"
+
+msgid "Default PIDs limit"
+msgstr "默认 PIDs 限制"
+
+msgid "Default bridge subnet"
+msgstr "默认网桥子网"
+
+msgid "Default memory limit"
+msgstr "默认内存限制"
+
+msgid "Default network (kiri0)"
+msgstr "默认网络（kiri0）"
+
+msgid "Default network"
+msgstr "默认网络"
+
+msgid "Defaults to the LAN address so published ports stay off the WAN; \"all interfaces\" exposes them to anyone — confirm first."
+msgstr "默认绑在 LAN 地址，发布端口不对 WAN 开放；选“所有接口”后任何人可达，请确认必要性"
+
+msgid "Deleted"
+msgstr "已删除"
+
+msgid "Detail"
+msgstr "详情"
+
+msgid "Details"
+msgstr "详情"
+
+msgid "Diagnostics"
+msgstr "诊断"
+
+msgid "Disabling stops the engine and all running containers; enable starts it again."
+msgstr "停用会停止引擎与所有运行中的容器；启用则重新启动。"
+
+msgid "Done"
+msgstr "完成"
+
+msgid "Done: "
+msgstr "操作完成："
+
+msgid "Down"
+msgstr "停止"
+
+msgid "Driver"
+msgstr "驱动"
+
+msgid "Edit"
+msgstr "编辑"
+
+msgid "Edit: "
+msgstr "编辑："
+
+msgid "Empty directory"
+msgstr "空目录"
+
+msgid "Enable IPv6"
+msgstr "启用 IPv6"
+
+msgid "Engine disabled"
+msgstr "引擎已停用"
+
+msgid "Engine enabled"
+msgstr "引擎已启用"
+
+msgid "Engine info"
+msgstr "引擎信息"
+
+msgid "Engine is not running"
+msgstr "引擎未运行"
+
+msgid "Engine restart triggered"
+msgstr "引擎重启已触发"
+
+msgid "Engine started"
+msgstr "引擎已启动"
+
+msgid "Engine stopped"
+msgstr "引擎已停止"
+
+msgid "Engine warning"
+msgstr "引擎警告"
+
+msgid "Engine"
+msgstr "引擎"
+
+msgid "Enter an image name"
+msgstr "请输入镜像名"
+
+msgid "Environment"
+msgstr "环境变量"
+
+msgid "Events unavailable."
+msgstr "事件不可用。"
+
+msgid "Failed"
+msgstr "失败"
+
+msgid "Files"
+msgstr "文件"
+
+msgid "Gateway"
+msgstr "网关"
+
+msgid "HTTP proxy"
+msgstr "HTTP 代理"
+
+msgid "HTTPS proxy"
+msgstr "HTTPS 代理"
+
+msgid "Host path or named volume:container path[:ro|rw]; host path must exist"
+msgstr "宿主路径或具名卷:容器路径[:ro|rw]；宿主路径必须已存在"
+
+msgid "IPv6"
+msgstr "IPv6"
+
+msgid "If you disabled the engine in Settings, re-enable it there."
+msgstr "若在设置页禁用了引擎，请到那里重新启用。"
+
+msgid "Image layers"
+msgstr "镜像层占用"
+
+msgid "Image name must not be empty"
+msgstr "镜像不能为空"
+
+msgid "Image ready: "
+msgstr "镜像已就绪："
+
+msgid "Image"
+msgstr "镜像"
+
+msgid "Isolated"
+msgstr "隔离"
+
+msgid "Item"
+msgstr "项目"
+
+msgid "Kernel version"
+msgstr "内核版本"
+
+msgid "Kernel"
+msgstr "内核"
+
+msgid "Kiri Overview"
+msgstr "Kiri 概览"
+
+msgid "Kiri Settings"
+msgstr "Kiri 设置"
+
+msgid "Kiri request failed"
+msgstr "Kiri 请求失败"
+
+msgid "LAN only (default, safe)"
+msgstr "仅 LAN（默认，安全）"
+
+msgid "Leave empty for auto selection; affects only new default networks."
+msgstr "留空自动选择；修改只影响新建的默认网络，已有网络请重建。"
+
+msgid "Leave empty for automatic selection; avoid LAN/WAN/VPN subnets"
+msgstr "留空由 Kiri 自动选择；建议避开 LAN/WAN/VPN 网段"
+
+msgid "Lightweight Docker Engine API compatible runtime: no dockerd/containerd/runc; containers run directly on the host kernel."
+msgstr "轻量 Docker Engine API 兼容运行时：无 dockerd/containerd/runc，容器直接运行在宿主内核。"
+
+msgid "Limits updated"
+msgstr "限制已更新"
+
+msgid "Local images"
+msgstr "本地镜像数"
+
+msgid "Log file count"
+msgstr "日志文件数"
+
+msgid "Log limit"
+msgstr "日志上限"
+
+msgid "Log max size per file"
+msgstr "日志单文件上限"
+
+msgid "Logs (last 300 lines)"
+msgstr "日志（最近 300 行）"
+
+msgid "Logs (live)"
+msgstr "日志（实时）"
+
+msgid "Logs"
+msgstr "日志"
+
+msgid "Loopback only (127.0.0.1)"
+msgstr "仅本机 (127.0.0.1)"
+
+msgid "Max size per file; 3 files kept by default"
+msgstr "单文件上限；默认保留 3 个文件"
+
+msgid "Memory limit"
+msgstr "内存限制"
+
+msgid "Memory"
+msgstr "内存"
+
+msgid "Missing container ID"
+msgstr "缺少容器 ID"
+
+msgid "Modified"
+msgstr "修改时间"
+
+msgid "Mountpoint"
+msgstr "挂载点"
+
+msgid "Mounts"
+msgstr "挂载"
+
+msgid "Multi-container projects (compose.yaml / docker-compose.yml) discovered under the scan directories.  Up/down/restart/pull run the docker compose CLI against Kiri's engine."
+msgstr "多容器项目（compose.yaml / docker-compose.yml）在扫描目录下被发现。Up/down/restart/pull 驱动 docker compose CLI 对接 Kiri 引擎。"
+
+msgid "Must be a real mount (ext4/xfs/f2fs/btrfs); never the OpenWrt overlay."
+msgstr "必须是 ext4/xfs/f2fs/btrfs 的真实挂载点；不能是 OpenWrt overlay。"
+
+msgid "NO_PROXY"
+msgstr "NO_PROXY"
+
+msgid "Name must not be empty"
+msgstr "名称不能为空"
+
+msgid "Name"
+msgstr "名称"
+
+msgid "Named volume"
+msgstr "具名卷"
+
+msgid "Named volumes are managed by Kiri; removing a container does not remove the volume."
+msgstr "具名卷由 Kiri 管理，删除容器不会删除卷；清理前请确认没有容器在使用。"
+
+msgid "Network created"
+msgstr "网络已创建"
+
+msgid "Network"
+msgstr "网络"
+
+msgid "New Project"
+msgstr "新建项目"
+
+msgid "No compose projects found under the scan directories."
+msgstr "扫描目录下未发现 Compose 项目。"
+
+msgid "No compose projects yet. Click \"New Project\" to create one under a scan directory (/opt, /root, /srv)."
+msgstr "暂无 compose 项目。点击“新建项目”在扫描目录（/opt、/root、/srv）下创建。"
+
+msgid "No containers yet. Click \"Create Container\" to pull an image and run it."
+msgstr "还没有容器。点击“创建容器”拉取镜像并运行。"
+
+msgid "No entries yet. Write operations are logged to syslog (kiri-luci)."
+msgstr "暂无记录。创建/删除/启停等操作会记录到 syslog（kiri-luci）。"
+
+msgid "No local images yet."
+msgstr "本地还没有镜像。"
+
+msgid "No networks."
+msgstr "没有网络。"
+
+msgid "No recent events."
+msgstr "暂无最近事件。"
+
+msgid "No services listed (bad compose file or compose CLI missing)."
+msgstr "无服务列表（compose 文件有误或 compose CLI 缺失）。"
+
+msgid "No shell involved; use the image entrypoint."
+msgstr "不经过 shell；需要 shell 时写 sh -c \"...\" 不适用，请用镜像自带入口。"
+
+msgid "No volumes yet."
+msgstr "还没有存储卷。"
+
+msgid "Not available for a stopped container"
+msgstr "已停止的容器无统计数据"
+
+msgid "Not running"
+msgstr "未运行"
+
+msgid "Offline"
+msgstr "离线"
+
+msgid "One KEY=VALUE per line"
+msgstr "每行一个 KEY=VALUE"
+
+msgid "One bridge and embedded DNS per network; default kiri0 uses 172.17.0.0/16."
+msgstr "每个网络一个 kiriN 网桥与内嵌 DNS；默认网络 kiri0 使用 172.17.0.0/16。"
+
+msgid "One command argument per line (no shell; space-separated args on one line also work)."
+msgstr "每行一个命令参数（无 shell；单行空格分隔亦可）。"
+
+msgid "One insecure-registry per line; trusted LAN only."
+msgstr "每行一个 insecure-registries；仅限可信内网。"
+
+msgid "One registry-mirror per line, tried in order; verify public mirrors yourself."
+msgstr "每行一个 registry-mirror，按顺序尝试；公共镜像源请自行确认可信。"
+
+msgid "Online"
+msgstr "在线"
+
+msgid "Optional, space separated"
+msgstr "可选，空格分隔"
+
+msgid "Optional; auto-generated when empty"
+msgstr "可选，留空自动生成"
+
+msgid "Output"
+msgstr "输出"
+
+msgid "PIDs limit"
+msgstr "PIDs 限制"
+
+msgid "Parse failed: no image found in command"
+msgstr "解析失败：命令中未找到镜像"
+
+msgid "Parse"
+msgstr "解析"
+
+msgid "Parsed: image, name, ports, env, volumes..."
+msgstr "已解析：镜像、名称、端口、环境变量、挂载…"
+
+msgid "Passed"
+msgstr "通过"
+
+msgid "Paste docker run; Parse fills image/name/ports/env/volumes/restart."
+msgstr "粘贴 docker run；解析自动填充镜像/名称/端口/环境变量/挂载/重启策略。"
+
+msgid "Pause"
+msgstr "暂停"
+
+msgid "Port mappings"
+msgstr "端口映射"
+
+msgid "Ports"
+msgstr "端口"
+
+msgid "Private registry"
+msgstr "私有 Registry"
+
+msgid "Project name (under /opt, /root, /srv)"
+msgstr "项目名（位于 /opt、/root、/srv 下）"
+
+msgid "Project"
+msgstr "项目"
+
+msgid "Project: "
+msgstr "项目："
+
+msgid "Prune unused images"
+msgstr "清理未使用镜像"
+
+msgid "Prune unused volumes"
+msgstr "清理未使用卷"
+
+msgid "Pruned"
+msgstr "清理完成"
+
+msgid "Pull Image"
+msgstr "拉取镜像"
+
+msgid "Pull images from a registry; do not build images on a router."
+msgstr "从 Registry 拉取镜像；路由器上不建议构建镜像，建议在 CI 构建后推送。"
+
+msgid "Pull"
+msgstr "拉取"
+
+msgid "Pulling, please wait…"
+msgstr "正在拉取，请稍候…"
+
+msgid "RW"
+msgstr "读写"
+
+msgid "Re-check"
+msgstr "重新检查"
+
+msgid "Read-only rootfs"
+msgstr "只读根文件系统"
+
+msgid "Reading..."
+msgstr "读取中…"
+
+msgid "Recent events"
+msgstr "最近事件"
+
+msgid "Ref"
+msgstr "引用"
+
+msgid "Refresh"
+msgstr "刷新"
+
+msgid "Registry image name, e.g. alpine:3.20, ghcr.io/owner/app:tag"
+msgstr "Registry 镜像名，例如 alpine:3.20、ghcr.io/owner/app:tag"
+
+msgid "Registry mirrors"
+msgstr "镜像加速"
+
+msgid "Remove all images not used by containers?"
+msgstr "删除所有未被容器使用的镜像？"
+
+msgid "Remove all volumes not used by containers?"
+msgstr "删除所有未被容器使用的卷？"
+
+msgid "Remove image "
+msgstr "删除镜像 "
+
+msgid "Remove network "
+msgstr "删除网络 "
+
+msgid "Remove on exit"
+msgstr "退出后自动删除"
+
+msgid "Remove this container? Unsaved data will be lost."
+msgstr "确定删除该容器？未保存的数据会丢失。"
+
+msgid "Remove this container?"
+msgstr "确定删除该容器？"
+
+msgid "Remove volume "
+msgstr "删除卷 "
+
+msgid "Remove"
+msgstr "删除"
+
+msgid "Restart Engine"
+msgstr "重启引擎"
+
+msgid "Restart policy"
+msgstr "重启策略"
+
+msgid "Restart the Kiri engine? All running containers will stop."
+msgstr "重启 Kiri 引擎？所有运行中的容器会停止。"
+
+msgid "Restart"
+msgstr "重启"
+
+msgid "Result"
+msgstr "结果"
+
+msgid "Resume"
+msgstr "恢复"
+
+msgid "Running containers"
+msgstr "运行中容器"
+
+msgid "Running"
+msgstr "运行中"
+
+msgid "Running..."
+msgstr "执行中…"
+
+msgid "Save"
+msgstr "保存"
+
+msgid "Saved"
+msgstr "已保存"
+
+msgid "Saved. Restart the engine to apply data root/socket/daemon.json."
+msgstr "已保存。请重启 Kiri 引擎使数据目录/socket/daemon.json 生效。"
+
+msgid "Security Options"
+msgstr "安全选项"
+
+msgid "Services"
+msgstr "服务"
+
+msgid "Services: list services.  Up: start all containers.  Down: stop all.  Restart: stop then start.  Pull: re-download images.  Edit: modify compose file online."
+msgstr "服务：列出服务。启动：启动所有容器。停止：停止所有。重启：先停再启。拉取：重新下载镜像。编辑：在线修改 compose 文件。"
+
+msgid "Size"
+msgstr "大小"
+
+msgid "Some checks failed; follow the advice below."
+msgstr "存在未通过项，请按下方建议处理。"
+
+msgid "Source"
+msgstr "源"
+
+msgid "Start after create"
+msgstr "创建后立即启动"
+
+msgid "Start immediately"
+msgstr "立即启动"
+
+msgid "Start"
+msgstr "启动"
+
+msgid "Start, stop, view logs and stats; the create form sends only backend-validated parameters."
+msgstr "启动、停止、查看日志与资源占用；创建表单只发送经过后端校验的参数。"
+
+msgid "Stats"
+msgstr "统计"
+
+msgid "Status"
+msgstr "状态"
+
+msgid "Stop"
+msgstr "停止"
+
+msgid "Storage Driver"
+msgstr "存储驱动"
+
+msgid "Subnet"
+msgstr "子网"
+
+msgid "Tags"
+msgstr "标签"
+
+msgid "Tail 300 lines; refreshes while running."
+msgstr "显示最后 300 行；运行时持续刷新。"
+
+msgid "Target"
+msgstr "目标"
+
+msgid "Total "
+msgstr "共 "
+
+msgid "Total image size"
+msgstr "镜像总大小"
+
+msgid "Type"
+msgstr "类型"
+
+msgid "Unix socket only; never switch to TCP."
+msgstr "仅 Unix socket，不要改成 TCP。"
+
+msgid "Up"
+msgstr "启动"
+
+msgid "UsageData.Size"
+msgstr "UsageData.Size"
+
+msgid "Value"
+msgstr "值"
+
+msgid "Version"
+msgstr "版本"
+
+msgid "View service logs"
+msgstr "查看服务日志"
+
+msgid "Volume created"
+msgstr "卷已创建"
+
+msgid "Volume name must not be empty"
+msgstr "卷名不能为空"
+
+msgid "Volume usage"
+msgstr "卷占用"
+
+msgid "Volumes"
+msgstr "存储卷"
+
+msgid "[ip:]host:container[/tcp|udp]; empty ip uses the binding scope below"
+msgstr "[ip:]host:container[/tcp|udp]；留空 ip 时应用下方“绑定范围”"
+
+msgid "blobs + layers"
+msgstr "blobs + layers"
+
+msgid "compose.yaml"
+msgstr "compose.yaml"
+
+msgid "docker run command (auto-parse)"
+msgstr "docker run 命令（自动解析）"
+
+msgid "includes default kiri0"
+msgstr "含默认 kiri0"
+
+msgid "includes shared layers counted twice"
+msgstr "含共享层重复计"
+
+msgid "internal (containers can reach only their own network)"
+msgstr "internal（只能访问同网络容器）"
+
+msgid "privileged (same as router root; careful)"
+msgstr "privileged（等同路由器 root，慎用）"
+
+msgid "privileged is disabled in settings"
+msgstr "privileged 已在设置中禁用"

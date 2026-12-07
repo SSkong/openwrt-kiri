@@ -1,0 +1,94 @@
+#!/bin/sh /etc/rc.common
+# Kiri engine: one foreground daemon; kiri-init is its root child.
+# Data lives on a real filesystem (ext4/xfs/f2fs/btrfs), never on the
+# OpenWrt overlay, because container rootfs uses overlayfs upper/work.
+
+USE_PROCD=1
+START=95
+STOP=15
+
+. /lib/functions.sh
+
+fail() {
+	logger -t kiri "$1"
+	return 1
+}
+
+check_data_root() {
+	local root="$1" fstype
+
+	[ -n "$root" ] || {
+		fail "data_root is empty"; return 1
+	}
+	root=$(readlink -f "$root" 2> /dev/null) || {
+		fail "cannot resolve data_root=$1"; return 1
+	}
+	case "$root" in
+	/ | /overlay | /tmp | /var | /var/*)
+		fail "data_root=$root is on the rootfs; use a real data disk"; return 1
+		;;
+	esac
+
+	fstype=$(awk -v p="$root/" '
+		index(p, $2) == 1 && length($2) > max { max = length($2); fs = $3 }
+		END { print fs }' /proc/mounts)
+	case "$fstype" in
+	ext4 | xfs | f2fs | btrfs) ;;
+	*)
+		fail "data_root=$root is on '$fstype'; ext4/xfs/f2fs/btrfs required"; return 1
+		;;
+	esac
+
+	grep -qw overlay /proc/filesystems || {
+		fail "kernel has no overlayfs; CONFIG_OVERLAY_FS is required"
+		return 1
+	}
+	return 0
+}
+
+start_service() {
+	local enabled data_root socket home http_proxy https_proxy no_proxy
+	local envs
+
+	config_load kiri
+	config_get_bool enabled main enabled 0
+	[ "$enabled" = "1" ] || return 0
+
+	config_get data_root main data_root "/opt/kiri"
+	config_get socket main socket "/var/run/kiri/docker.sock"
+	config_get http_proxy main http_proxy ""
+	config_get https_proxy main https_proxy ""
+	config_get no_proxy main no_proxy ""
+
+	check_data_root "$data_root" || return 1
+
+	home="$data_root/daemon"
+	mkdir -p "$home" /var/run/kiri || return 1
+
+	# Only export proxy variables that are set; procd env is whitespace
+	# separated, so keep values free of spaces (URLs normally are).
+	envs="HOME=$home KIRI_SOCKET=$socket KIRI_DATA_DIR=$data_root KIRI_AGENT=/usr/bin/kiri-init"
+	[ -n "$http_proxy" ] && envs="$envs HTTP_PROXY=$http_proxy"
+	[ -n "$https_proxy" ] && envs="$envs HTTPS_PROXY=$https_proxy"
+	[ -n "$no_proxy" ] && envs="$envs NO_PROXY=$no_proxy"
+
+	# daemon.json is a pure function of UCI: regenerate before every start
+	# so hand-edited config or upgrades cannot leave it stale.
+	if [ -x /usr/bin/ucode ] && [ -f /usr/share/kiri/regen_daemon_json.uc ]; then
+		/usr/bin/ucode /usr/share/kiri/regen_daemon_json.uc || logger -t kiri "daemon.json regeneration failed"
+	fi
+
+	logger -t kiri "starting engine: data_root=$data_root socket=$socket"
+	procd_open_instance
+	procd_set_param command /usr/bin/kiri daemon
+	procd_set_param env $envs
+	procd_set_param respawn 3600 5 5
+	procd_set_param limits nofile="8192 8192"
+	procd_set_param stdout 1
+	procd_set_param stderr 1
+	procd_close_instance
+}
+
+service_triggers() {
+	procd_add_reload_trigger kiri
+}

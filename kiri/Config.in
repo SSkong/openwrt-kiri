@@ -1,0 +1,26 @@
+config KIRI_KERNEL_SUPPORT
+	bool "Enable kernel features required by Kiri"
+	default y
+	depends on PACKAGE_kiri
+	select KERNEL_NAMESPACES
+	select KERNEL_UTS_NS
+	select KERNEL_IPC_NS
+	select KERNEL_PID_NS
+	select KERNEL_NET_NS
+	select KERNEL_CGROUPS
+	select KERNEL_MEMCG
+	select KERNEL_CGROUP_PIDS
+	select KERNEL_CGROUP_FREEZER
+	select KERNEL_CGROUP_SCHED
+	select KERNEL_FAIR_GROUP_SCHED
+	select KERNEL_CFS_BANDWIDTH
+	select KERNEL_SECCOMP
+	select KERNEL_SECCOMP_FILTER
+	help
+	  Kiri runs containers on the host kernel: it needs UTS/IPC/PID/NET
+	  namespaces, cgroup v2 controllers (memory, pids, cpu, freezer) and
+	  seccomp filters.  These options are normally enabled by OpenWrt on
+	  non-SMALL_FLASH targets; selecting them here makes the dependency
+	  explicit and keeps a custom build from silently dropping them.
+
+	  Disable this only if you provide an equivalent kernel by other means.

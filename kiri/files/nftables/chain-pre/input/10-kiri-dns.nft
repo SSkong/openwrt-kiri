@@ -1,0 +1,4 @@
+# Kiri: containers query the embedded DNS on their bridge gateway.
+# This is host input, not forward, so it needs its own accept in fw4.
+iifname "kiri*" udp dport 53 accept comment "kiri"
+iifname "kiri*" tcp dport 53 accept comment "kiri"

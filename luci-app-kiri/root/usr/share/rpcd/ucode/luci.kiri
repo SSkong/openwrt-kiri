@@ -1,0 +1,265 @@
+#!/usr/bin/ucode
+// rpcd backend: luci.kiri.*
+// Flat string arguments only; JSON blobs are parsed here and validated by
+// luci.kiri_api.  Kiri's socket is root-only, so rpcd (root) is the right
+// boundary; the ACL still separates read and write methods for LuCI users.
+
+'use strict';
+
+import * as api from 'luci.kiri_api';
+import { popen } from 'fs';
+
+function parse_json(v, fallback) {
+	if (v == null || v === '') return fallback;
+	try { return json(v); } catch (e) { return fallback; }
+}
+
+function call(fn, args) {
+	try {
+		return fn(api.load_cfg(), args || {});
+	} catch (e) {
+		return { ok: false, error: 'internal error: ' + e };
+	}
+}
+
+let methods = {
+	status: {
+		call: function(req) { return call(api.status); }
+	},
+	containers: {
+		args: { all: 'all' },
+		call: function(req) {
+			return call(api.containers, { all: req.args?.all == '1' });
+		}
+	},
+	container: {
+		args: { id: 'id' },
+		call: function(req) {
+			return call(api.container, { id: req.args?.id });
+		}
+	},
+	logs: {
+		args: { id: 'id', tail: 'tail' },
+		call: function(req) {
+			return call(api.logs, { id: req.args?.id, tail: req.args?.tail });
+		}
+	},
+	stats: {
+		args: { id: 'id' },
+		call: function(req) {
+			return call(api.stats, { id: req.args?.id });
+		}
+	},
+	create: {
+		args: { spec: 'spec', start: 'start' },
+		call: function(req) {
+			let spec = parse_json(req.args?.spec, null);
+			if (!spec) return { ok: false, error: '创建参数不是合法 JSON' };
+			return call(api.create, { spec: spec, start: req.args?.start });
+		}
+	},
+	action: {
+		args: { id: 'id', op: 'op', timeout: 'timeout', force: 'force', volumes: 'volumes' },
+		call: function(req) {
+			return call(api.action, {
+				id: req.args?.id, op: req.args?.op,
+				timeout: req.args?.timeout, force: req.args?.force,
+				volumes: req.args?.volumes
+			});
+		}
+	},
+	update: {
+		args: { id: 'id', memory: 'memory', cpus: 'cpus', pids: 'pids' },
+		call: function(req) {
+			return call(api.update, {
+				id: req.args?.id, memory: req.args?.memory,
+				cpus: req.args?.cpus, pids: req.args?.pids
+			});
+		}
+	},
+	images: {
+		call: function(req) { return call(api.images); }
+	},
+	image_pull: {
+		args: { image: 'image', tag: 'tag' },
+		call: function(req) {
+			return call(api.image_pull, { image: req.args?.image, tag: req.args?.tag });
+		}
+	},
+	image_remove: {
+		args: { id: 'id', force: 'force' },
+		call: function(req) {
+			return call(api.image_remove, { id: req.args?.id, force: req.args?.force });
+		}
+	},
+	image_prune: {
+		call: function(req) { return call(api.prune, { what: 'images' }); }
+	},
+	networks: {
+		call: function(req) { return call(api.networks); }
+	},
+	network_create: {
+		args: { name: 'name', subnet: 'subnet', gateway: 'gateway', internal: 'internal', ipv6: 'ipv6' },
+		call: function(req) {
+			return call(api.network_create, {
+				name: req.args?.name, subnet: req.args?.subnet,
+				gateway: req.args?.gateway, internal: req.args?.internal,
+				ipv6: req.args?.ipv6
+			});
+		}
+	},
+	network_remove: {
+		args: { id: 'id' },
+		call: function(req) { return call(api.network_remove, { id: req.args?.id }); }
+	},
+	volumes: {
+		call: function(req) { return call(api.volumes); }
+	},
+	volume_create: {
+		args: { name: 'name' },
+		call: function(req) { return call(api.volume_create, { name: req.args?.name }); }
+	},
+	volume_remove: {
+		args: { name: 'name', force: 'force' },
+		call: function(req) { return call(api.volume_remove, { name: req.args?.name, force: req.args?.force }); }
+	},
+	volume_prune: {
+		call: function(req) { return call(api.prune, { what: 'volumes' }); }
+	},
+	df: {
+		call: function(req) { return call(api.df); }
+	},
+	info: {
+		call: function(req) {
+			let cfg = api.load_cfg();
+			let r = api.status(cfg);
+			return (r.ok && r.data.engine && r.data.engine.info)
+				? { ok: true, data: r.data.engine.info }
+				: { ok: false, error: (r.error || 'engine unavailable') };
+		}
+	},
+	settings_get: {
+		call: function(req) { return call(api.settings_get); }
+	},
+	settings_set: {
+		args: { spec: 'spec' },
+		call: function(req) {
+			let spec = parse_json(req.args?.spec, null);
+			if (!spec || type(spec) != 'object') return { ok: false, error: '设置参数不是合法 JSON 对象' };
+			return call(api.settings_set, spec);
+		}
+	},
+	doctor: {
+		call: function(req) { return call(api.doctor); }
+	},
+	service: {
+		args: { action: 'action' },
+		call: function(req) { return call(api.service, req.args?.action); }
+	},
+	set_enabled: {
+		args: { enabled: 'enabled' },
+		call: function(req) { return call(api.set_enabled, req.args?.enabled); }
+	},
+	compose_projects: {
+		call: function(req) { return call(api.compose_projects); }
+	},
+	compose_services: {
+		args: { dir: 'dir' },
+		call: function(req) { return call(api.compose_services, { dir: req.args?.dir }); }
+	},
+	compose_up: {
+		args: { dir: 'dir' },
+		call: function(req) { return call(api.compose_up, { dir: req.args?.dir }); }
+	},
+	compose_down: {
+		args: { dir: 'dir' },
+		call: function(req) { return call(api.compose_down, { dir: req.args?.dir }); }
+	},
+	compose_restart: {
+		args: { dir: 'dir' },
+		call: function(req) { return call(api.compose_restart, { dir: req.args?.dir }); }
+	},
+	compose_pull: {
+		args: { dir: 'dir' },
+		call: function(req) { return call(api.compose_pull, { dir: req.args?.dir }); }
+	},
+	archive_list: {
+		args: { id: 'id', path: 'path' },
+		call: function(req) { return call(api.archive_list, { id: req.args?.id, path: req.args?.path }); }
+	},
+	compose_read: {
+		args: { dir: 'dir' },
+		call: function(req) { return call(api.compose_read, { dir: req.args?.dir }); }
+	},
+	compose_save: {
+		args: { dir: 'dir', text: 'text' },
+		call: function(req) { return call(api.compose_save, { dir: req.args?.dir, text: req.args?.text }); }
+	},
+	compose_create: {
+		args: { name: 'name' },
+		call: function(req) { return call(api.compose_create, { name: req.args?.name }); }
+	},
+	events_tail: {
+		args: { since: 'since' },
+		call: function(req) { return call(api.events_tail, { since: req.args?.since }); }
+	},
+	audit_list: {
+		args: { lines: 'lines' },
+		call: function(req) {
+			let n = int(req.args?.lines) || 100;
+			if (n < 10) n = 10;
+			if (n > 500) n = 500;
+			let p = popen('logread -e "kiri-luci: " 2>/dev/null | tail -n ' + n, 'r');
+			if (!p) return { ok: false, error: 'cannot read log' };
+			let out = '';
+			while (true) {
+				let d = p.read(4096);
+				if (!d || d === '') break;
+				out += d;
+			}
+			p.close();
+			return { ok: true, data: { text: out } };
+		}
+	}
+};
+
+/* ---- 操作审计：所有写方法记 syslog（tag=kiri-luci），诊断页可读 ---- */
+const WRITE_METHODS = {
+	service: true, settings_set: true,
+	image_pull: true, image_remove: true, image_prune: true,
+	network_create: true, network_remove: true,
+	volume_create: true, volume_remove: true, volume_prune: true,
+	action: true, create: true
+};
+
+// 最具辨识度的参数片段（只记标识符，不记 JSON 全文，避免把环境变量值写进日志）
+const AUDIT_KEYS = [ 'id', 'name', 'image', 'tag', 'op', 'action', 'start', 'force', 'volumes', 'what' ];
+
+function audit(method, req, res) {
+	let detail = '';
+	let args = (req && req.args) || {};
+	for (let i = 0; i < length(AUDIT_KEYS); i++) {
+		let k = AUDIT_KEYS[i];
+		let v = args[k];
+		if (v != null && v !== '') {
+			v = '' + v;
+			if (length(v) > 40) v = substr(v, 0, 40) + '…';
+			detail += ' ' + k + '=' + v;
+		}
+	}
+	let code = (res && res.ok === true) ? 'ok' : ('failed: ' + ((res && res.error) ? res.error : 'unknown'));
+	system([ 'logger', '-t', 'kiri-luci', '-p', 'daemon.notice',
+		method + detail + ' -> ' + code ]);
+}
+
+for (let m in methods) {
+	if (!WRITE_METHODS[m]) continue;
+	let orig = methods[m].call;
+	methods[m].call = function(req) {
+		let res = orig(req);
+		audit(m, req, res);
+		return res;
+	};
+}
+
+return { 'luci.kiri': methods };

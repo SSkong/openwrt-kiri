@@ -1,0 +1,65 @@
+From: OpenWrt Kiri maintainers <dev@example.com>
+Subject: [PATCH] firewall: fw4 include-aware forward rule check for OpenWrt
+
+Kiri treats any foreign forward chain containing a rule that mentions
+'kiri' as managed.  On OpenWrt, the kiri package injects four accept
+rules into 'inet fw4 forward' through
+/usr/share/nftables.d/chain-pre/forward/10-kiri.nft.  A user hand-adding
+one or two of them gets a partial pass, and the most commonly missed
+rule is the DNAT-only inbound accept, which the generic foreign advice
+never mentions.
+
+Recognize the fw4 forward chain specifically: require all four rules,
+point the advice at the package include path (rules must survive
+fw4 reload, so a one-off 'nft insert rule' is wrong there), and treat
+an incomplete set as unmanaged so port publishing falls back instead of
+silently dropping inbound connections.
+--- a/crates/kiri-init/src/linux/firewall.rs
++++ b/crates/kiri-init/src/linux/firewall.rs
+@@ -235,9 +235,18 @@
+     out
+ }
+ 
++/// Whether this foreign chain is OpenWrt's firewall4 forward chain, whose
++/// rules are generated from includes rather than hand-edited config.
++pub fn is_fw4(family: u8, table: &str, chain: &str) -> bool {
++    family == NFPROTO_INET && table == "fw4" && chain == "forward"
++}
++
+ /// What the administrator's own forward chain needs to let Kiri's
+ /// containers through, as `nft` commands.
+ pub fn foreign_advice(family: u8, table: &str, chain: &str) -> String {
++    if is_fw4(family, table, chain) {
++        return "OpenWrt fw4 drops the traffic of Kiri's containers in 'inet fw4 forward'. The kiri package ships the needed accept rules as /usr/share/nftables.d/chain-pre/forward/10-kiri.nft; install that package (or copy the file back), then run: fw4 reload".to_string();
++    }
+     let fam = match family {
+         NFPROTO_INET => "inet",
+         NFPROTO_IPV6 => "ip6",
+@@ -417,8 +426,26 @@
+     let mut unmanaged_foreign_v4 = false;
+     for (family, table, chain) in &hook.foreign {
+         // Already let through (a rule naming Kiri's bridges).
+-        if netlink::rules_with(*family, table, chain, b"kiri").unwrap_or(0) > 0 {
++        let found = netlink::rules_with(*family, table, chain, b"kiri").unwrap_or(0);
++        // OpenWrt firewall4: the kiri package installs four accept rules via
++        // /usr/share/nftables.d/chain-pre/forward/10-kiri.nft (out, replies,
++        // inbound DNAT, inbound replies).  Anything fewer means a hand-added
++        // subset: the usual miss is the DNAT-only inbound rule, which the
++        // generic advice below does not cover, so treat it as unmanaged.
++        let wanted = if is_fw4(*family, table, chain) { 4 } else { 1 };
++        if found >= wanted {
+             continue;
++        }
++        if found > 0 && is_fw4(*family, table, chain) {
++            let advice = format!(
++                "OpenWrt fw4: only {found} of the 4 rules the kiri package adds under /usr/share/nftables.d/chain-pre/forward/ are present in '{table} {chain}', so published ports or container traffic may be dropped. Reinstall the kiri package or restore 10-kiri.nft, then run: fw4 reload"
++            );
++            let key = format!("{family} {table} {chain} incomplete");
++            if !st.told.contains(&key) {
++                eprintln!("kiri-init: {advice}");
++                st.told.push(key);
++            }
++            warnings.push(format!("Linux host: {advice}"));
+         }
+         if matches!(*family, NFPROTO_INET | NFPROTO_IPV4) {
+             unmanaged_foreign_v4 = true;

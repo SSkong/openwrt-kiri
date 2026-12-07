@@ -1,0 +1,21 @@
+# Kiri: let fw4 accept traffic that Kiri already isolates in its own table.
+#
+# nftables evaluates every base chain on a hook: an accept in table ip kiri
+# does not override a drop in table inet fw4.  Kiri's firewall code also
+# treats a foreign forward drop as "not managed" and falls back to a
+# user-space relay, so these rules carry the comment "kiri".
+#
+# Installed at /usr/share/nftables.d/chain-pre/forward/10-kiri.nft so fw4
+# includes them on every reload, before its ct state dispatch.
+
+# Outbound: container -> WAN / VPN / any non-Kiri interface.
+iifname "kiri*" oifname != "kiri*" accept comment "kiri"
+
+# Replies to container-initiated connections.
+iifname "kiri*" ct state established,related accept comment "kiri"
+
+# Inbound: only connections that were DNATed to a published port.
+oifname "kiri*" ct status dnat accept comment "kiri"
+
+# Replies from containers on published ports.
+oifname "kiri*" ct state established,related accept comment "kiri"

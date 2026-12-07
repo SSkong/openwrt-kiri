@@ -1,0 +1,61 @@
+{
+	"luci-app-kiri": {
+		"description": "Grant access to the Kiri container engine",
+		"read": {
+			"ubus": {
+				"luci.kiri": [
+					"status",
+					"containers",
+					"container",
+					"logs",
+					"stats",
+					"images",
+					"networks",
+					"volumes",
+					"df",
+					"info",
+					"settings_get",
+					"doctor",
+					"audit_list",
+					"compose_projects",
+					"compose_services",
+					"archive_list",
+					"compose_read",
+					"events_tail"
+				]
+			},
+			"uci": [
+				"kiri"
+			]
+		},
+		"write": {
+			"ubus": {
+				"luci.kiri": [
+					"create",
+					"action",
+					"image_pull",
+					"image_remove",
+					"image_prune",
+					"network_create",
+					"network_remove",
+					"volume_create",
+					"volume_remove",
+					"volume_prune",
+					"settings_set",
+					"service",
+					"update",
+					"set_enabled",
+					"compose_up",
+					"compose_down",
+					"compose_restart",
+					"compose_pull",
+					"compose_save",
+				"compose_create"
+				]
+			},
+			"uci": [
+				"kiri"
+			]
+		}
+	}
+}

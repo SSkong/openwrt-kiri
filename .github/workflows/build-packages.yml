@@ -1,0 +1,48 @@
+name: Build kiri packages
+
+# 包级 CI（不构建固件）：使用 OpenWrt 官方 gh-action-sdk Action 编译。
+# 官方 Action 内部使用 OpenWrt SDK Docker 镜像，自动处理 setup/feeds/defconfig。
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths:
+      - 'kiri/**'
+      - 'luci-app-kiri/**'
+      - '.github/workflows/build-packages.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: ${{ matrix.target }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: x86-64
+            arch: x86_64
+          - target: mediatek-filogic
+            arch: mediatek-filogic
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build with OpenWrt SDK
+        uses: openwrt/gh-action-sdk@main
+        env:
+          ARCH: ${{ matrix.arch }}-25.12.6
+          PACKAGES: kiri luci-app-kiri
+          V: s
+          NO_REFRESH_CHECK: '1'
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: kiri-apks-${{ matrix.target }}
+          path: bin/packages/
+          if-no-files-found: error
+          retention-days: 14
