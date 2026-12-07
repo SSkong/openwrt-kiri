@@ -54,7 +54,7 @@ let methods = {
 		args: { spec: 'spec', start: 'start' },
 		call: function(req) {
 			let spec = parse_json(req.args?.spec, null);
-			if (!spec) return { ok: false, error: '创建参数不是合法 JSON' };
+			if (!spec) return { ok: false, error: 'Invalid JSON spec' };
 			return call(api.create, { spec: spec, start: req.args?.start });
 		}
 	},
@@ -145,7 +145,7 @@ let methods = {
 		args: { spec: 'spec' },
 		call: function(req) {
 			let spec = parse_json(req.args?.spec, null);
-			if (!spec || type(spec) != 'object') return { ok: false, error: '设置参数不是合法 JSON 对象' };
+			if (!spec || type(spec) != 'object') return { ok: false, error: 'Invalid settings JSON object' };
 			return call(api.settings_set, spec);
 		}
 	},

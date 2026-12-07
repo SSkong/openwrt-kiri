@@ -231,12 +231,12 @@ function parse_binds(list) {
 function build_create(spec) {
 	spec = spec || {};
 	let image = valid_image(spec.image);
-	if (!image) return { error: '镜像名称无效' };
+	if (!image) return { error: 'Image name is required' };
 
 	let name = '';
 	if (str(spec.name) !== '') {
 		name = valid_name(spec.name);
-		if (!name) return { error: '容器名称无效' };
+		if (!name) return { error: 'Container name is required' };
 	}
 
 	let body = { Image: image };
@@ -264,11 +264,11 @@ function build_create(spec) {
 	}
 
 	let env = parse_env(spec.env);
-	if (env == null) return { error: '环境变量格式无效' };
+	if (env == null) return { error: 'Invalid environment variable format' };
 	if (length(env)) body.Env = env;
 
 	let ports = parse_ports(spec.ports);
-	if (ports == null) return { error: '端口映射格式无效' };
+	if (ports == null) return { error: 'Invalid port mapping format' };
 	let keys = [];
 	for (let k in ports.exposed) push(keys, k);
 	if (length(keys)) {
@@ -281,7 +281,7 @@ function build_create(spec) {
 		// keeps them off the WAN by default on a router.
 		let bind_mode = str(spec.bind_mode) || 'lan';
 		if (bind_mode != 'lan' && bind_mode != 'all' && bind_mode != 'loopback')
-			return { error: '绑定模式无效（lan/all/loopback）' };
+			return { error: 'Invalid bind mode (lan/all/loopback)' };
 
 		// Is any binding missing an explicit host ip?  Only those need the
 		// mode default; all-explicit specs must not depend on network.lan.
@@ -294,7 +294,7 @@ function build_create(spec) {
 			if (bind_mode == 'lan') {
 				default_ip = lan_ipaddr();
 				if (default_ip == '')
-					return { error: '无法从 network.lan 读取 IP 地址，请选择“所有接口”或指定 IP' };
+					return { error: 'Cannot read IP from network.lan; select "all interfaces" or specify an IP' };
 			} else if (bind_mode == 'loopback') {
 				default_ip = '127.0.0.1';
 			}
@@ -311,31 +311,31 @@ function build_create(spec) {
 	}
 
 	let binds = parse_binds(spec.volumes);
-	if (binds == null) return { error: '挂载格式无效' };
+	if (binds == null) return { error: 'Invalid mount format' };
 	if (length(binds)) hc.Binds = binds;
 
 	if (str(spec.network) !== '') {
 		let net = valid_name(spec.network);
-		if (!net) return { error: '网络名称无效' };
+		if (!net) return { error: 'Network name is required' };
 		hc.NetworkMode = net;
 	}
 
 	let restart = str(spec.restart) || 'unless-stopped';
 	if (!match(restart, /^(no|always|unless-stopped|on-failure)$/))
-		return { error: '重启策略无效' };
+		return { error: 'Invalid restart policy' };
 	hc.RestartPolicy = { Name: restart };
 
 	let mem = parse_memory(spec.memory);
-	if (mem < 0) return { error: '内存限制无效' };
+	if (mem < 0) return { error: 'Invalid memory limit' };
 	if (mem > 0) hc.Memory = mem;
 
 	let cpus = parse_cpus(spec.cpus);
-	if (cpus < 0) return { error: 'CPU 限制无效' };
+	if (cpus < 0) return { error: 'Invalid CPU limit' };
 	if (cpus > 0) hc.NanoCpus = cpus;
 
 	if (str(spec.pids) !== '') {
 		let pids = int(str(spec.pids));
-		if (pids < 1 || pids > 1048576) return { error: 'PIDs 限制无效' };
+		if (pids < 1 || pids > 1048576) return { error: 'Invalid PIDs limit' };
 		hc.PidsLimit = pids;
 	}
 
@@ -377,17 +377,17 @@ function create(cfg, a) {
 		if (colon > slash) { repo = substr(image, 0, colon); tag = substr(image, colon + 1); }
 		if (!tag) tag = 'latest';
 		let p = api_or_err(cfg, 'POST', '/images/create', { query: { fromImage: repo, tag: tag } });
-		if (p.error) return err('镜像拉取失败：' + p.error);
+		if (p.error) return err('Image pull failed: ' + p.error);
 		let r2 = api_or_err(cfg, 'POST', '/containers/create', { query: q, body: b.body });
 		if (r2.error) return err(r2.error);
 		r = r2;
 	}
 	if (r.error) return err(r.error);
 	let id = (r.body || {}).Id || '';
-	if (!id) return err('引擎没有返回容器 ID');
+	if (!id) return err('Engine did not return container ID');
 	if (start == true || start == '1') {
 		let s = api_or_err(cfg, 'POST', '/containers/' + id + '/start');
-		if (s.error) return err('容器已创建，但启动失败：' + s.error);
+		if (s.error) return err('Container created but failed to start: ' + s.error);
 	}
 	return ok({ id: id, warnings: (r.body || {}).Warnings || [] });
 }
@@ -395,27 +395,27 @@ function create(cfg, a) {
 function update(cfg, a) {
 	a = a || {};
 	let id = valid_id(a.id);
-	if (!id) return err('容器 ID 无效');
+	if (!id) return err('Invalid container ID');
 	let body = {};
 	let mem = parse_memory(a.memory);
 	if (a.memory != null && str(a.memory) !== '') {
-		if (mem < 0) return err('内存限制无效');
+		if (mem < 0) return err('Invalid memory limit');
 		if (mem > 0) body.Memory = mem;
 	}
 	let cpus = parse_cpus(a.cpus);
 	if (a.cpus != null && str(a.cpus) !== '') {
-		if (cpus < 0) return err('CPU 限制无效');
+		if (cpus < 0) return err('Invalid CPU limit');
 		if (cpus > 0) body.NanoCpus = cpus;
 	}
 	let pids = a.pids;
 	if (pids != null && str(pids) !== '') {
 		pids = int(pids);
-		if (pids < 1 || pids > 1048576) return err('PIDs 限制无效');
+		if (pids < 1 || pids > 1048576) return err('Invalid PIDs limit');
 		body.PidsLimit = pids;
 	}
 	let cnt = 0;
 	for (let k in body) cnt++;
-	if (!cnt) return err('没有要修改的项');
+	if (!cnt) return err('Nothing to update');
 	let r = api_or_err(cfg, 'POST', '/containers/' + id + '/update', { body: body });
 	if (r.error) return err(r.error);
 	return ok({ id: id });
@@ -426,10 +426,10 @@ function action(cfg, a) {
 	let id = valid_id(a.id);
 	let op = str(a.op);
 	let args = a;
-	if (!id) return err('容器 ID 无效');
+	if (!id) return err('Invalid container ID');
 	if (op != 'start' && op != 'stop' && op != 'restart' &&
 	    op != 'pause' && op != 'unpause' && op != 'remove')
-		return err('未知的容器操作');
+		return err('Unknown container operation');
 	let path = '/containers/' + id + '/' + op;
 	let method = 'POST';
 	let query = {};
@@ -472,7 +472,7 @@ function containers(cfg, a) {
 function container(cfg, a) {
 	a = a || {};
 	let id = valid_id(a.id);
-	if (!id) return err('容器 ID 无效');
+	if (!id) return err('Invalid container ID');
 	let r = api_or_err(cfg, 'GET', '/containers/' + id + '/json');
 	if (r.error) return err(r.error);
 	let c = r.body || {};
@@ -492,7 +492,7 @@ function container(cfg, a) {
 function logs(cfg, a) {
 	a = a || {};
 	let id = valid_id(a.id);
-	if (!id) return err('容器 ID 无效');
+	if (!id) return err('Invalid container ID');
 	let tail = int(a.tail) || 200;
 	if (tail < 1) tail = 1;
 	if (tail > 2000) tail = 2000;
@@ -505,7 +505,7 @@ function logs(cfg, a) {
 function stats(cfg, a) {
 	a = a || {};
 	let id = valid_id(a.id);
-	if (!id) return err('容器 ID 无效');
+	if (!id) return err('Invalid container ID');
 	let r = api_or_err(cfg, 'GET', '/containers/' + id + '/stats',
 		{ query: { stream: 0, 'one-shot': 1 } });
 	if (r.error) return err(r.error);
@@ -554,7 +554,7 @@ function images(cfg) {
 function image_pull(cfg, a) {
 	a = a || {};
 	let image = valid_image(a.image);
-	if (!image) return err('镜像名称无效');
+	if (!image) return err('Image name is required');
 	let tag = valid_name(a.tag) || 'latest';
 	let r = api_or_err(cfg, 'POST', '/images/create',
 		{ query: { fromImage: image, tag: tag } });
@@ -573,7 +573,7 @@ function image_pull(cfg, a) {
 function image_remove(cfg, a) {
 	a = a || {};
 	let id = valid_id(a.id);
-	if (!id) return err('镜像 ID 无效');
+	if (!id) return err('Invalid image ID');
 	let r = api_or_err(cfg, 'DELETE', '/images/' + id, { query: { force: a.force ? 1 : 0 } });
 	if (r.error) return err(r.error);
 	return ok({ removed: id });
@@ -587,7 +587,7 @@ function prune(cfg, a) {
 	else if (what == 'containers') path = '/containers/prune';
 	else if (what == 'volumes') path = '/volumes/prune';
 	else if (what == 'networks') path = '/networks/prune';
-	else return err('未知的清理类型');
+	else return err('Unknown prune type');
 	let r = api_or_err(cfg, 'POST', path);
 	if (r.error) return err(r.error);
 	return ok(r.body || {});
@@ -601,15 +601,15 @@ function networks(cfg) {
 
 function network_create(cfg, spec) {
 	let name = valid_name(spec.name);
-	if (!name) return err('网络名称无效');
+	if (!name) return err('Network name is required');
 	let body = { Name: name, Driver: 'bridge' };
 	let subnet = valid_subnet(spec.subnet);
-	if (str(spec.subnet) !== '' && !subnet) return err('子网无效');
+	if (str(spec.subnet) !== '' && !subnet) return err('Invalid subnet');
 	if (subnet) {
 		let ipam = { Config: [ { Subnet: subnet } ] };
 		let gw = str(spec.gateway);
 		if (gw !== '') {
-			if (!match(gw, /^[0-9]{1,3}(\.[0-9]{1,3}){3}$/)) return err('网关无效');
+			if (!match(gw, /^[0-9]{1,3}(\.[0-9]{1,3}){3}$/)) return err('Invalid gateway');
 			ipam.Config[0].Gateway = gw;
 		}
 		body.IPAM = ipam;
@@ -624,7 +624,7 @@ function network_create(cfg, spec) {
 function network_remove(cfg, a) {
 	a = a || {};
 	let id = valid_id(a.id);
-	if (!id) return err('网络 ID 无效');
+	if (!id) return err('Invalid network ID');
 	let r = api_or_err(cfg, 'DELETE', '/networks/' + id);
 	if (r.error) return err(r.error);
 	return ok({ removed: id });
@@ -640,7 +640,7 @@ function volumes(cfg) {
 function volume_create(cfg, a) {
 	a = a || {};
 	let name = valid_name(a.name);
-	if (!name) return err('卷名称无效');
+	if (!name) return err('Volume name is required');
 	let r = api_or_err(cfg, 'POST', '/volumes/create', { body: { Name: name, Driver: 'local' } });
 	if (r.error) return err(r.error);
 	return ok(r.body || {});
@@ -649,7 +649,7 @@ function volume_create(cfg, a) {
 function volume_remove(cfg, a) {
 	a = a || {};
 	let name = valid_name(a.name);
-	if (!name) return err('卷名称无效');
+	if (!name) return err('Volume name is required');
 	let r = api_or_err(cfg, 'DELETE', '/volumes/' + name, { query: { force: a.force ? 1 : 0 } });
 	if (r.error) return err(r.error);
 	return ok({ removed: name });
@@ -762,10 +762,10 @@ function doctor(cfg) {
 		}
 	}
 	let goodfs = (best == 'ext4' || best == 'xfs' || best == 'f2fs' || best == 'btrfs');
-	push(checks, check('data_root', '数据盘文件系统', goodfs, root + ' on ' + (best || 'unknown')));
+	push(checks, check('data_root', 'Data root filesystem', goodfs, root + ' on ' + (best || 'unknown')));
 
 	let year = int(trim(cmd_output('date +%Y 2>/dev/null'))) || 0;
-	push(checks, check('clock', '系统时间', year >= 2020, year ? ('' + year) : 'unknown'));
+	push(checks, check('clock', 'System clock', year >= 2020, year ? ('' + year) : 'unknown'));
 
 	let nft = trim(cmd_output('command -v nft 2>/dev/null'));
 	if (nft !== '') {
@@ -774,13 +774,13 @@ function doctor(cfg) {
 		let ls = split(out, '\n');
 		for (let i = 0; i < length(ls); i++)
 			if (index(ls[i], 'comment "kiri"') != -1) count++;
-		push(checks, check('fw4', 'fw4 forward 放行规则', count >= 4,
-			count + ' 条（需要 >= 4）'));
+		push(checks, check('fw4', 'fw4 forward rules', count >= 4,
+			count + '  rules (need >= 4)'));
 	} else {
 		let fw = readfile('/etc/config/firewall') || '';
 		let auto = (index(fw, "option auto_includes '0'") == -1);
 		push(checks, check('fw4', 'fw4 include', auto,
-			auto ? 'nft CLI 未安装，无法计数；auto_includes 未关闭' : 'auto_includes 被关闭'));
+			auto ? 'nft CLI not installed; cannot count; auto_includes not disabled' : 'auto_includes is disabled'));
 	}
 
 	let all = true;
@@ -846,17 +846,17 @@ function settings_set(cfg, spec) {
 
 	if (spec.data_root != null && str(spec.data_root) !== '') {
 		let root = str(spec.data_root);
-		if (substr(root, 0, 1) != '/' || length(root) > 512) return err('数据目录无效');
+		if (substr(root, 0, 1) != '/' || length(root) > 512) return err('Invalid data root');
 		ctx.set('kiri', 'main', 'data_root', root);
 	}
 	if (spec.socket != null && str(spec.socket) !== '') {
 		let s = str(spec.socket);
-		if (substr(s, 0, 1) != '/') return err('socket 路径无效');
+		if (substr(s, 0, 1) != '/') return err('Invalid socket path');
 		ctx.set('kiri', 'main', 'socket', s);
 	}
 	if (spec.bridge_subnet != null) {
 		let s = str(spec.bridge_subnet);
-		if (s !== '' && !valid_subnet(s)) return err('网桥子网无效');
+		if (s !== '' && !valid_subnet(s)) return err('Invalid bridge subnet');
 		ctx.set('kiri', 'main', 'bridge_subnet', s);
 	}
 	if (spec.http_proxy != null) ctx.set('kiri', 'main', 'http_proxy', str(spec.http_proxy));
@@ -876,13 +876,13 @@ function settings_set(cfg, spec) {
 
 	if (!ctx.commit('kiri')) {
 		ctx.unload();
-		return err('写入 UCI 失败');
+		return err('Failed to write UCI');
 	}
 	let root = str(ctx.get('kiri', 'main', 'data_root')) || DEFAULT_ROOT;
 	ctx.unload();
 
 	if (!write_daemon_json(root, mirrors, insecure))
-		return ok({ restart_required: true, warning: 'daemon.json 写入失败；引擎重启后镜像加速不会生效' });
+		return ok({ restart_required: true, warning: 'daemon.json write failed; image acceleration will not take effect until engine restart' });
 
 	return ok({ restart_required: true });
 }
@@ -890,7 +890,7 @@ function settings_set(cfg, spec) {
 function service(cfg, action) {
 	action = str(action);
 	if (action != 'restart' && action != 'start' && action != 'stop')
-		return err('未知的服务操作');
+		return err('Unknown service action');
 	let rc = system([ '/etc/init.d/kiri', action ]);
 	return ok({ action: action, rc: rc });
 }
@@ -905,7 +905,7 @@ function set_enabled(cfg, enabled) {
 	ctx.set('kiri', 'main', 'enabled', on ? '1' : '0');
 	if (!ctx.commit('kiri')) {
 		ctx.unload();
-		return err('写入 UCI 失败');
+		return err('Failed to write UCI');
 	}
 	ctx.unload();
 
@@ -947,7 +947,7 @@ function compose_run(cfg, file, args, timeout) {
 	let cmd = "DOCKER_HOST=unix://" + sh_quote(sock) +
 		" docker compose -f " + sh_quote(file) + " " + args;
 	let p = popen(cmd, 'r');
-	if (!p) return err('无法运行 docker compose');
+	if (!p) return err('Cannot run docker compose');
 	let out = '';
 	while (true) {
 		let d = p.read(8192);
@@ -992,14 +992,14 @@ function compose_projects(cfg) {
 function compose_services(cfg, a) {
 	a = a || {};
 	let f = compose_file(str(a.dir));
-	if (!f) return err('该目录没有 compose 文件');
+	if (!f) return err('No compose file found in this directory');
 	return compose_run(cfg, f, 'config --services');
 }
 
 function compose_up(cfg, a) {
 	a = a || {};
 	let f = compose_file(str(a.dir));
-	if (!f) return err('该目录没有 compose 文件');
+	if (!f) return err('No compose file found in this directory');
 	// -d: detached; --wait is avoided so the call returns at once
 	return compose_run(cfg, f, 'up -d');
 }
@@ -1007,21 +1007,21 @@ function compose_up(cfg, a) {
 function compose_down(cfg, a) {
 	a = a || {};
 	let f = compose_file(str(a.dir));
-	if (!f) return err('该目录没有 compose 文件');
+	if (!f) return err('No compose file found in this directory');
 	return compose_run(cfg, f, 'down');
 }
 
 function compose_restart(cfg, a) {
 	a = a || {};
 	let f = compose_file(str(a.dir));
-	if (!f) return err('该目录没有 compose 文件');
+	if (!f) return err('No compose file found in this directory');
 	return compose_run(cfg, f, 'restart');
 }
 
 function compose_pull(cfg, a) {
 	a = a || {};
 	let f = compose_file(str(a.dir));
-	if (!f) return err('该目录没有 compose 文件');
+	if (!f) return err('No compose file found in this directory');
 	return compose_run(cfg, f, 'pull');
 }
 
@@ -1029,15 +1029,15 @@ function compose_pull(cfg, a) {
 function archive_list(cfg, a) {
 	a = a || {};
 	let id = valid_id(a.id);
-	if (!id) return err('容器 ID 无效');
+	if (!id) return err('Invalid container ID');
 	let path = str(a.path) || '/';
 	if (substr(path, 0, 1) != '/') path = '/' + path;
-	if (index(path, '/../') != -1) return err('路径无效');
+	if (index(path, '/../') != -1) return err('Invalid path');
 	// ls -la through the engine's CLI (DOCKER_HOST -> kiri socket)
 	let cmd = "DOCKER_HOST=unix://" + sh_quote(cfg.socket) +
 		" docker exec " + sh_quote(id) + " ls -la --time-style=long-iso " + sh_quote(path);
 	let p = popen(cmd, 'r');
-	if (!p) return err('无法列出容器文件');
+	if (!p) return err('Cannot list container files');
 	let out = '';
 	while (true) {
 		let d = p.read(8192);
@@ -1075,7 +1075,7 @@ function archive_list(cfg, a) {
 // ---- compose file online editing (dockge-style) ----
 function compose_read(cfg, a) {
 	let f = compose_file(str(a.dir));
-	if (!f) return err('该目录没有 compose 文件');
+	if (!f) return err('No compose file found in this directory');
 	let text = readfile(f) || '';
 	return ok({ file: f, text: text });
 }
@@ -1083,10 +1083,10 @@ function compose_read(cfg, a) {
 function compose_save(cfg, a) {
 	let dir = str(a.dir);
 	let f = compose_file(dir);
-	if (!f) return err('该目录没有 compose 文件');
+	if (!f) return err('No compose file found in this directory');
 	let text = str(a.text);
-	if (length(text) > 1048576) return err('文件过大（>1MB）');
-	if (!writefile(f, text)) return err('写入失败');
+	if (length(text) > 1048576) return err('File too large (>1MB)');
+	if (!writefile(f, text)) return err('Write failed');
 	return ok({ file: f, bytes: length(text) });
 }
 
@@ -1094,16 +1094,16 @@ function compose_save(cfg, a) {
 function compose_create(cfg, a) {
 	let name = str(a.name);
 	if (!name || index(name, '/') != -1 || index(name, '..') != -1)
-		return err('项目名无效');
+		return err('Invalid project name');
 	// default to first scan directory (typically /opt, sibling of kiri data root)
 	let dirs = compose_dirs(cfg);
 	let base = dirs[0] || '/opt';
 	if (substr(base, length(base) - 1) == '/') base = substr(base, 0, length(base) - 1);
 	let full = base + '/' + name;
-	if (stat(full)) return err('项目已存在');
-	if (!mkdir(full)) return err('创建目录失败');
+	if (stat(full)) return err('Project already exists');
+	if (!mkdir(full)) return err('Failed to create directory');
 	let tmpl = "services:\n  web:\n    image: alpine:3.20\n    command: sleep 3600\n";
-	if (!writefile(full + '/compose.yaml', tmpl)) return err('写入模板失败');
+	if (!writefile(full + '/compose.yaml', tmpl)) return err('Failed to write template');
 	return ok({ dir: full, file: full + '/compose.yaml' });
 }
 
@@ -1113,7 +1113,7 @@ function events_tail(cfg, a) {
 	let cmd = "DOCKER_HOST=unix://" + sh_quote(cfg.socket) +
 		" timeout 4 docker events --since " + since + " --format '{{.Time}} {{.Action}} {{.Actor.Actor}}' 2>/dev/null";
 	let p = popen(cmd, 'r');
-	if (!p) return err('无法读取事件');
+	if (!p) return err('Cannot read events');
 	let out = '';
 	while (true) {
 		let d = p.read(8192);
