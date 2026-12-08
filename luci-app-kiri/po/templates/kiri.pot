@@ -14,6 +14,9 @@ msgstr ""
 msgid " containers"
 msgstr ""
 
+msgid "? This cannot be undone."
+msgstr ""
+
 msgid "API socket"
 msgstr ""
 
@@ -779,6 +782,9 @@ msgstr ""
 msgid "Unknown service action"
 msgstr ""
 
+msgid "Up (parent)"
+msgstr ""
+
 msgid "Up"
 msgstr ""
 
@@ -830,6 +836,15 @@ msgstr ""
 msgid "docker run command (auto-parse)"
 msgstr ""
 
+msgid "e.g. 0.5"
+msgstr ""
+
+msgid "e.g. 128"
+msgstr ""
+
+msgid "e.g. 256m"
+msgstr ""
+
 msgid "fw4 forward rules"
 msgstr ""
 
@@ -848,11 +863,20 @@ msgstr ""
 msgid "overlayfs"
 msgstr ""
 
+msgid "paused"
+msgstr ""
+
 msgid "privileged (same as router root; careful)"
 msgstr ""
 
 msgid "privileged is disabled in settings"
 msgstr ""
 
+msgid "running"
+msgstr ""
+
 msgid "seccomp filter"
+msgstr ""
+
+msgid "stopped"
 msgstr ""

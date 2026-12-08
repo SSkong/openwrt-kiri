@@ -269,9 +269,9 @@ return view.extend({
 					E('option', { value: 'on-failure' }, 'on-failure'),
 					E('option', { value: 'no' }, 'no')
 				])),
-				E('label', {}, _('Memory limit')), E('div', {}, kui.input('kiri-c-mem', settings.default_memory || '', '例如 256m')),
-				E('label', {}, _('CPU limit')), E('div', {}, kui.input('kiri-c-cpus', settings.default_cpus || '', '例如 0.5')),
-				E('label', {}, _('PIDs limit')), E('div', {}, kui.input('kiri-c-pids', settings.default_pids || '', '例如 128')),
+				E('label', {}, _('Memory limit')), E('div', {}, kui.input('kiri-c-mem', settings.default_memory || '', _('e.g. 256m'))),
+				E('label', {}, _('CPU limit')), E('div', {}, kui.input('kiri-c-cpus', settings.default_cpus || '', _('e.g. 0.5'))),
+				E('label', {}, _('PIDs limit')), E('div', {}, kui.input('kiri-c-pids', settings.default_pids || '', _('e.g. 128'))),
 				E('label', {}, _('Log limit')), E('div', {}, [
 					kui.input('kiri-c-logsize', settings.log_max_size || '10m', '10m'),
 					E('div', { class: 'kiri-help' }, _('Max size per file; 3 files kept by default'))
@@ -436,7 +436,7 @@ function renderDetail(id) {
 			return i <= 0 ? '/' : p.substring(0, i);
 		}
 		var nav = E('div', { style: 'display:flex;justify-content:space-between;align-items:center;margin-bottom:10px' }, [
-			kui.button(_('Up'), 'cbi-button-neutral', function() {
+			kui.button(_('Up (parent)'), 'cbi-button-neutral', function() {
 				var p = parentPath(path);
 				showFiles(p === path ? '/' : p);
 			}),

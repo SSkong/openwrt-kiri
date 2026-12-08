@@ -48,7 +48,7 @@ return view.extend({
 				usage.RefCount != null ? usage.RefCount : '-',
 				usage.Size != null ? kui.bytes(usage.Size) : '-',
 				kui.button(_('Remove'), 'cbi-button-negative', function() {
-					if (!kui.confirm(_('Remove volume ') + v.Name + '？此操作不可恢复。')) return;
+					if (!kui.confirm(_('Remove volume ') + v.Name + _('? This cannot be undone.'))) return;
 					api.volumeRemove(v.Name, true).then(function() {
 						kui.notify(_('Deleted')); kui.reloadSoon();
 					}).catch(function(e) { kui.notify(_(e.message), 'error'); });

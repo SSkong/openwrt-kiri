@@ -91,7 +91,7 @@ return view.extend({
 		rows.push([ _('Kernel version'), info.KernelVersion || ver.KernelVersion || '-' ]);
 		rows.push([ _('CPU / memory'), (info.NCPU || '-') + ' / ' + kui.bytes(info.MemTotal || 0) ]);
 		rows.push([ _('Storage Driver'), info.Driver || '-' ]);
-		rows.push([ _('Containers'), (counts.containers || 0) + '（运行 ' + (counts.running || 0) + '，暂停 ' + (counts.paused || 0) + '，停止 ' + (counts.stopped || 0) + '）' ]);
+		rows.push([ _('Containers'), (counts.containers || 0) + ' (' + _('running') + ': ' + (counts.running || 0) + ', ' + _('paused') + ': ' + (counts.paused || 0) + ', ' + _('stopped') + ': ' + (counts.stopped || 0) + ')' ]);
 		rows.push([ _('API socket'), data.socket || '-' ]);
 		wrap.appendChild(E('h3', {}, _('Engine info')));
 		wrap.appendChild(kui.table([ _('Item'), _('Value') ], rows));

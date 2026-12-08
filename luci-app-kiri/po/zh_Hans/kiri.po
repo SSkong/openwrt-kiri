@@ -17,6 +17,9 @@ msgstr " 个"
 msgid " containers"
 msgstr " 个容器"
 
+msgid "? This cannot be undone."
+msgstr "？此操作不可恢复。"
+
 msgid "API socket"
 msgstr "API socket"
 
@@ -782,6 +785,9 @@ msgstr "未知的清理类型"
 msgid "Unknown service action"
 msgstr "未知的服务操作"
 
+msgid "Up (parent)"
+msgstr "上级"
+
 msgid "Up"
 msgstr "启动"
 
@@ -833,6 +839,15 @@ msgstr "daemon.json 写入失败；引擎重启后镜像加速不会生效"
 msgid "docker run command (auto-parse)"
 msgstr "docker run 命令（自动解析）"
 
+msgid "e.g. 0.5"
+msgstr "例如 0.5"
+
+msgid "e.g. 128"
+msgstr "例如 128"
+
+msgid "e.g. 256m"
+msgstr "例如 256m"
+
 msgid "fw4 forward rules"
 msgstr "fw4 forward 放行规则"
 
@@ -851,11 +866,20 @@ msgstr "internal（只能访问同网络容器）"
 msgid "overlayfs"
 msgstr "overlayfs"
 
+msgid "paused"
+msgstr "已暂停"
+
 msgid "privileged (same as router root; careful)"
 msgstr "privileged（等同路由器 root，慎用）"
 
 msgid "privileged is disabled in settings"
 msgstr "privileged 已在设置中禁用"
 
+msgid "running"
+msgstr "运行中"
+
 msgid "seccomp filter"
 msgstr "seccomp 过滤器"
+
+msgid "stopped"
+msgstr "已停止"
