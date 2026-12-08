@@ -551,6 +551,9 @@ msgstr ""
 msgid "Output"
 msgstr ""
 
+msgid "Overview"
+msgstr ""
+
 msgid "PIDs limit"
 msgstr ""
 
@@ -711,6 +714,9 @@ msgid "Services"
 msgstr ""
 
 msgid "Services: list services.  Up: start all containers.  Down: stop all.  Restart: stop then start.  Pull: re-download images.  Edit: modify compose file online."
+msgstr ""
+
+msgid "Settings"
 msgstr ""
 
 msgid "Size"

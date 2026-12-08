@@ -18,7 +18,7 @@
 		}
 	},
 	"admin/services/kiri/overview": {
-		"title": "概览",
+		"title": "Overview",
 		"order": 10,
 		"action": {
 			"type": "view",
@@ -31,7 +31,7 @@
 		}
 	},
 	"admin/services/kiri/containers": {
-		"title": "容器",
+		"title": "Containers",
 		"order": 20,
 		"action": {
 			"type": "view",
@@ -44,7 +44,7 @@
 		}
 	},
 	"admin/services/kiri/images": {
-		"title": "镜像",
+		"title": "Images",
 		"order": 30,
 		"action": {
 			"type": "view",
@@ -57,7 +57,7 @@
 		}
 	},
 	"admin/services/kiri/networks": {
-		"title": "网络",
+		"title": "Networks",
 		"order": 40,
 		"action": {
 			"type": "view",
@@ -70,7 +70,7 @@
 		}
 	},
 	"admin/services/kiri/volumes": {
-		"title": "存储卷",
+		"title": "Volumes",
 		"order": 50,
 		"action": {
 			"type": "view",
@@ -83,7 +83,7 @@
 		}
 	},
 	"admin/services/kiri/settings": {
-		"title": "设置",
+		"title": "Settings",
 		"order": 60,
 		"action": {
 			"type": "view",
@@ -96,7 +96,7 @@
 		}
 	},
 	"admin/services/kiri/diagnostics": {
-		"title": "诊断",
+		"title": "Diagnostics",
 		"order": 70,
 		"action": {
 			"type": "view",

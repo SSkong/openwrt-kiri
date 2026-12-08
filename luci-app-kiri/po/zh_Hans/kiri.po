@@ -554,6 +554,9 @@ msgstr "可选，留空自动生成"
 msgid "Output"
 msgstr "输出"
 
+msgid "Overview"
+msgstr "概览"
+
 msgid "PIDs limit"
 msgstr "PIDs 限制"
 
@@ -715,6 +718,9 @@ msgstr "服务"
 
 msgid "Services: list services.  Up: start all containers.  Down: stop all.  Restart: stop then start.  Pull: re-download images.  Edit: modify compose file online."
 msgstr "服务：列出服务。启动：启动所有容器。停止：停止所有。重启：先停再启。拉取：重新下载镜像。编辑：在线修改 compose 文件。"
+
+msgid "Settings"
+msgstr "设置"
 
 msgid "Size"
 msgstr "大小"
