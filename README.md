@@ -87,7 +87,7 @@ make package/luci-app-kiri/compile -j$(nproc) V=s
 - **默认 `enabled='0'`**：安装后需在 LuCI 设置页启用引擎
 - `kiri` 包依赖：kmod-veth、kmod-nft-core、kmod-nft-nat、kmod-nft-fib、kmod-nf-conntrack、kmod-nf-nat、firewall4、ca-bundle、libgcc1、docker-cli
 - `luci-app-kiri` 依赖：kiri、luci-base、ucode + ucode-mod-socket/fs/uci
-- 版本冻结在 kiri v0.3.0（2026-11-30）
+- 版本冻结在 kiri v0.3.2（2026-12-07）
 
 ## CLI 使用
 
