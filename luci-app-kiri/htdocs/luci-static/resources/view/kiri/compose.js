@@ -36,8 +36,8 @@ return view.extend({
 				]),
 				kui.toolbar([
 					kui.button(_('Services'), 'cbi-button-neutral', function() { showDetail(p.dir); }),
-					kui.button(_('Up'), 'cbi-button-positive', function() { act(p.dir, 'up'); }),
-					kui.button(_('Down'), 'cbi-button-reset', function() { act(p.dir, 'down'); }),
+					kui.button(_('Start All'), 'cbi-button-positive', function() { act(p.dir, 'up'); }),
+					kui.button(_('Stop All'), 'cbi-button-reset', function() { act(p.dir, 'down'); }),
 					kui.button(_('Restart'), 'cbi-button-action', function() { act(p.dir, 'restart'); }),
 					kui.button(_('Pull'), 'cbi-button-neutral', function() { act(p.dir, 'pull'); }),
 					kui.button(_('Edit'), 'cbi-button-neutral', function() { editFile(p.dir); })

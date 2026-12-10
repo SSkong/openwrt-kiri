@@ -737,6 +737,9 @@ msgstr ""
 msgid "Source"
 msgstr ""
 
+msgid "Start All"
+msgstr ""
+
 msgid "Start after create"
 msgstr ""
 
@@ -753,6 +756,9 @@ msgid "Stats"
 msgstr ""
 
 msgid "Status"
+msgstr ""
+
+msgid "Stop All"
 msgstr ""
 
 msgid "Stop"

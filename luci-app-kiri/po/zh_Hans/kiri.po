@@ -740,6 +740,9 @@ msgstr "存在未通过项，请按下方建议处理。"
 msgid "Source"
 msgstr "源"
 
+msgid "Start All"
+msgstr "启动所有"
+
 msgid "Start after create"
 msgstr "创建后立即启动"
 
@@ -757,6 +760,9 @@ msgstr "统计"
 
 msgid "Status"
 msgstr "状态"
+
+msgid "Stop All"
+msgstr "停止所有"
 
 msgid "Stop"
 msgstr "停止"
