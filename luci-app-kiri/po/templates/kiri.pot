@@ -311,6 +311,9 @@ msgstr ""
 msgid "Image"
 msgstr ""
 
+msgid "Images"
+msgstr ""
+
 msgid "Invalid CPU limit"
 msgstr ""
 
@@ -474,6 +477,9 @@ msgid "Network name is required"
 msgstr ""
 
 msgid "Network"
+msgstr ""
+
+msgid "Networks"
 msgstr ""
 
 msgid "New Project"

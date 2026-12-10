@@ -129,7 +129,7 @@ msgid "Container"
 msgstr "容器"
 
 msgid "Containers"
-msgstr "容器数"
+msgstr "容器"
 
 msgid "Create Container"
 msgstr "创建容器"
@@ -314,6 +314,9 @@ msgstr "镜像已就绪："
 msgid "Image"
 msgstr "镜像"
 
+msgid "Images"
+msgstr "镜像"
+
 msgid "Invalid CPU limit"
 msgstr "CPU 限制无效"
 
@@ -477,6 +480,9 @@ msgid "Network name is required"
 msgstr "网络名称不能为空"
 
 msgid "Network"
+msgstr "网络"
+
+msgid "Networks"
 msgstr "网络"
 
 msgid "New Project"
