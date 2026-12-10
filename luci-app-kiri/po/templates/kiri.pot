@@ -380,6 +380,9 @@ msgstr ""
 msgid "Kernel"
 msgstr ""
 
+msgid "Kiri Image"
+msgstr ""
+
 msgid "Kiri Overview"
 msgstr ""
 

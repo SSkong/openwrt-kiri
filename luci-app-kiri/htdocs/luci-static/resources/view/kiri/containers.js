@@ -116,7 +116,7 @@ return view.extend({
 					E('div', { style: 'display:flex;flex-wrap:wrap;gap:4px' }, actionButtons(c))
 				];
 			});
-			wrap.appendChild(kui.table([ _('Name'), _('Image'), _('Status'), _('Ports'), _('Actions') ], rows));
+			wrap.appendChild(kui.table([ _('Name'), _('Kiri Image'), _('Status'), _('Ports'), _('Actions') ], rows));
 		}
 
 		function showCreate() {
@@ -233,7 +233,7 @@ return view.extend({
 			]);
 
 			var form = E('div', { class: 'kiri-form' }, [
-				E('label', {}, _('Image')), E('div', {}, [
+				E('label', {}, _('Kiri Image')), E('div', {}, [
 					kui.input('kiri-c-image', 'nginx:alpine', 'nginx:alpine'),
 					E('div', { class: 'kiri-help' }, _('Registry image name, e.g. alpine:3.20, ghcr.io/owner/app:tag'))
 				]),
@@ -460,7 +460,7 @@ function renderDetail(id) {
 
 		wrap.appendChild(E('div', { class: 'kiri-grid' }, [
 			kui.card(_('Status'), kui.badge(st.Status || '-'), st.Running ? _('Running') : _('Not running')),
-			kui.card(_('Image'), cfg.Image || '-', (cfg.Cmd || []).join(' ')),
+			kui.card(_('Kiri Image'), cfg.Image || '-', (cfg.Cmd || []).join(' ')),
 			kui.card(_('Created'), kui.date(cData.created), ''),
 			kui.card(_('Restart policy'), (hc.RestartPolicy && hc.RestartPolicy.Name) || '-', '')
 		]));

@@ -39,7 +39,7 @@ return view.extend({
 
 		wrap.appendChild(E('div', { class: 'kiri-grid' }, [
 			kui.card(_('Running containers'), counts.running || 0, _('Total ') + (counts.containers || 0) + _(' ')),
-			kui.card(_('Image'), counts.images || 0, _('Local images')),
+			kui.card(_('Kiri Image'), counts.images || 0, _('Local images')),
 			kui.card(_('Network'), counts.networks || 0, _('includes default kiri0')),
 			kui.card(_('Volumes'), counts.volumes || 0, _('Named volume')),
 			kui.card(_('Engine'), eng.ok ? _('Online') : _('Offline'),
@@ -77,7 +77,7 @@ return view.extend({
 			kui.button(_('Container'), 'cbi-button-neutral', function() {
 				window.location.href = L.url('admin/services/kiri/containers');
 			}),
-			kui.button(_('Image'), 'cbi-button-neutral', function() {
+			kui.button(_('Kiri Image'), 'cbi-button-neutral', function() {
 				window.location.href = L.url('admin/services/kiri/images');
 			}),
 			kui.button(_('Diagnostics'), 'cbi-button-neutral', function() {

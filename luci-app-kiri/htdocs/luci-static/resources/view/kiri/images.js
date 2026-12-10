@@ -12,7 +12,7 @@ return view.extend({
 	render: function(images) {
 		kui.install();
 		var wrap = E('div', { class: 'cbi-map' }, [
-			E('h2', {}, _('Image')),
+			E('h2', {}, _('Kiri Image')),
 			E('div', { class: 'cbi-map-descr' }, _('Pull images from a registry; do not build images on a router.'))
 		]);
 
@@ -67,7 +67,7 @@ return view.extend({
 				})
 			];
 		});
-		wrap.appendChild(kui.table([ _('Image'), _('Size'), _('Created'), _('Tags'), _('Actions') ], rows));
+		wrap.appendChild(kui.table([ _('Kiri Image'), _('Size'), _('Created'), _('Tags'), _('Actions') ], rows));
 
 		return wrap;
 	},
