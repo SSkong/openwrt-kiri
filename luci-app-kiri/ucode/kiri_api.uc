@@ -448,6 +448,17 @@ function action(cfg, a) {
 	return ok({ id: id, op: op });
 }
 
+function container_rename(cfg, a) {
+	a = a || {};
+	let id = valid_id(a.id);
+	if (!id) return err('Invalid container ID');
+	let name = valid_name(a.name);
+	if (!name) return err('Invalid container name');
+	let r = api_or_err(cfg, 'POST', '/containers/' + id + '/rename', { query: { name: name } });
+	if (r.error) return err(r.error);
+	return ok({ id: id, name: name });
+}
+
 function containers(cfg, a) {
 	a = a || {};
 	let r = api_or_err(cfg, 'GET', '/containers/json', { query: { all: a.all ? 1 : 0 } });
@@ -806,8 +817,14 @@ function settings_get(cfg) {
 		default_memory: cfg.default_memory,
 		default_cpus: cfg.default_cpus,
 		default_pids: cfg.default_pids,
-		allow_privileged: cfg.allow_privileged
+		allow_privileged: cfg.allow_privileged,
+		address_pool: ''
 	};
+	// Container address pool lives in the daemon (addresses.json), read via
+	// the Engine API; tolerate an unreachable engine so the page still loads.
+	let ar = api(cfg, 'GET', '/kiri/addresses');
+	if (ar && ar.code == 200 && ar.body && type(ar.body) == 'object' && ar.body.pool)
+		out.address_pool = str(ar.body.pool);
 	ctx.unload();
 	return ok(out);
 }
@@ -883,6 +900,11 @@ function settings_set(cfg, spec) {
 
 	if (!write_daemon_json(root, mirrors, insecure))
 		return ok({ restart_required: true, warning: 'daemon.json write failed; image acceleration will not take effect until engine restart' });
+
+	if (spec.address_pool != null && str(spec.address_pool) !== '') {
+		let ar = api_or_err(cfg, 'PUT', '/kiri/addresses', { body: { pool: str(spec.address_pool) } });
+		if (ar.error) return err('Address pool: ' + ar.error);
+	}
 
 	return ok({ restart_required: true });
 }
@@ -1131,7 +1153,7 @@ function events_tail(cfg, a) {
 	return ok({ entries: entries });
 }
 export {
-	load_cfg, status, containers, container, logs, stats, create, action, update,
+	load_cfg, status, containers, container, container_rename, logs, stats, create, action, update,
 	images, image_pull, image_remove, prune,
 	networks, network_create, network_remove,
 	volumes, volume_create, volume_remove, df,

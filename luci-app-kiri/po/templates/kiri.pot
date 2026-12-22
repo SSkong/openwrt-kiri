@@ -107,6 +107,9 @@ msgstr ""
 msgid "Compose"
 msgstr ""
 
+msgid "Container address pool"
+msgstr ""
+
 msgid "Container created but failed to start: "
 msgstr ""
 
@@ -120,6 +123,9 @@ msgid "Container does not exist"
 msgstr ""
 
 msgid "Container name is required"
+msgstr ""
+
+msgid "Container name"
 msgstr ""
 
 msgid "Container"
@@ -680,6 +686,15 @@ msgstr ""
 msgid "Remove"
 msgstr ""
 
+msgid "Rename container"
+msgstr ""
+
+msgid "Rename"
+msgstr ""
+
+msgid "Renamed"
+msgstr ""
+
 msgid "Restart Engine"
 msgstr ""
 
@@ -765,6 +780,9 @@ msgid "Stop"
 msgstr ""
 
 msgid "Storage Driver"
+msgstr ""
+
+msgid "Subnet range new networks take their subnets from (private range, e.g. 172.16.0.0/12). Existing networks keep their addresses."
 msgstr ""
 
 msgid "Subnet"

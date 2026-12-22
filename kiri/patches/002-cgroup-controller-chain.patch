@@ -11,14 +11,16 @@ memory.current / pids.current — stats reported zeros for memory and
 PIDs on running containers.  Walk from kiri up to the cgroup root and
 enable the controllers on every level so the delegation cascades.
 ---
---- a/crates/kiri-init/src/linux/mod.rs	2026-12-06 16:32:34.639734971 +0800
-+++ b/crates/kiri-init/src/linux/mod.rs	2026-12-06 16:32:34.662048095 +0800
-@@ -677,10 +677,20 @@
+diff --git a/crates/kiri-init/src/linux/mod.rs b/crates/kiri-init/src/linux/mod.rs
+index 384bded..f5de91a 100644
+--- a/crates/kiri-init/src/linux/mod.rs
++++ b/crates/kiri-init/src/linux/mod.rs
+@@ -986,10 +986,23 @@ fn host_cgroup(node: bool) -> io::Result<(PathBuf, PathBuf)> {
  /// stays, and every container start then failed with ENOENT.
  pub fn containers_cgroup(kiri: &std::path::Path) {
      let _ = std::fs::create_dir(kiri);
 -    let Some(base) = kiri.parent() else { return };
--    for c in ["+cpu", "+memory", "+pids", "+cpuset", "+io"] {
+-    for c in ["+cpu", "+memory", "+pids", "+cpuset", "+io", "+hugetlb"] {
 -        let _ = std::fs::write(base.join("cgroup.subtree_control"), c);
 -        let _ = std::fs::write(kiri.join("cgroup.subtree_control"), c);
 +    // Enable the controllers on every level from kiri up to the cgroup root.
@@ -31,7 +33,10 @@ enable the controllers on every level so the delegation cascades.
 +    // level.
 +    let mut dir = kiri.to_path_buf();
 +    loop {
-+        let _ = std::fs::write(dir.join("cgroup.subtree_control"), "+cpu +memory +pids +cpuset +io");
++        let _ = std::fs::write(
++            dir.join("cgroup.subtree_control"),
++            "+cpu +memory +pids +cpuset +io +hugetlb",
++        );
 +        let Some(parent) = dir.parent() else { break };
 +        if !parent.join("cgroup.controllers").exists() { break }
 +        dir = parent.to_path_buf();

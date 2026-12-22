@@ -67,6 +67,10 @@ return view.extend({
 				kui.input('kiri-s-subnet', s.bridge_subnet || ''),
 				E('div', { class: 'kiri-help' }, _('Leave empty for auto selection; affects only new default networks.'))
 			]),
+			E('label', {}, _('Container address pool')), E('div', {}, [
+				kui.input('kiri-s-pool', s.address_pool || ''),
+				E('div', { class: 'kiri-help' }, _('Subnet range new networks take their subnets from (private range, e.g. 172.16.0.0/12). Existing networks keep their addresses.'))
+			]),
 			E('label', {}, _('Registry mirrors')), E('div', {}, [
 				kui.textarea('kiri-s-mirrors', (s.registry_mirror || []).join('\n'), 'https://mirror.example.com/'),
 				E('div', { class: 'kiri-help' }, _('One registry-mirror per line, tried in order; verify public mirrors yourself.'))
@@ -92,6 +96,7 @@ return view.extend({
 				data_root: text('kiri-s-root'),
 				socket: text('kiri-s-socket'),
 				bridge_subnet: text('kiri-s-subnet'),
+				address_pool: text('kiri-s-pool'),
 				registry_mirror: text('kiri-s-mirrors').split('\n').map(function(x) { return x.trim(); }).filter(function(x) { return x; }),
 				insecure_registry: text('kiri-s-insecure').split('\n').map(function(x) { return x.trim(); }).filter(function(x) { return x; }),
 				http_proxy: text('kiri-s-http'),

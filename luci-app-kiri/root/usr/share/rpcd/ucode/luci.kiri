@@ -68,6 +68,10 @@ let methods = {
 			});
 		}
 	},
+	container_rename: {
+		args: { id: 'id', name: 'name' },
+		call: function(req) { return call(api.container_rename, { id: req.args?.id, name: req.args?.name }); }
+	},
 	update: {
 		args: { id: 'id', memory: 'memory', cpus: 'cpus', pids: 'pids' },
 		call: function(req) {
@@ -229,7 +233,7 @@ const WRITE_METHODS = {
 	image_pull: true, image_remove: true, image_prune: true,
 	network_create: true, network_remove: true,
 	volume_create: true, volume_remove: true, volume_prune: true,
-	action: true, create: true
+	action: true, create: true, container_rename: true
 };
 
 // 最具辨识度的参数片段（只记标识符，不记 JSON 全文，避免把环境变量值写进日志）

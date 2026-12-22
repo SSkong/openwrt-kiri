@@ -16,7 +16,7 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=kiri
-PKG_VERSION:=0.3.2
+PKG_VERSION:=0.3.4
 PKG_RELEASE:=1
 
 PKG_SOURCE_PROTO:=git

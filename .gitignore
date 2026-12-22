@@ -1,3 +1,6 @@
 # CI 产物
 apk-out/
 ipk-out/
+
+# msgfmt residue
+messages.mo

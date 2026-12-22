@@ -9,7 +9,7 @@
 
 import * as socket from 'socket';
 
-const API_PREFIX = '/v1.47';
+const API_PREFIX = '/v1.48';
 const READ_BLOCK = 32768;
 const READ_TIMEOUT_MS = 30000;
 

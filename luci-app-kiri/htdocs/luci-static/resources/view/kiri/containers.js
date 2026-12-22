@@ -407,6 +407,26 @@ function renderDetail(id) {
 		kui.modal(_('Adjust limits'), [ form, foot ]);
 	}
 
+	function showRename() {
+		var form = E('div', { class: 'kiri-form' }, [
+			E('label', {}, _('Container name')),
+			E('div', {}, E('input', { id: 'kiri-rename-name', type: 'text', placeholder: '' }))
+		]);
+		var foot = E('div', { style: 'display:flex;justify-content:flex-end;gap:8px;margin-top:12px' }, [
+			kui.button(_('Cancel'), 'cbi-button-neutral', function() { kui.closeModal(); }),
+			kui.button(_('Apply'), 'cbi-button-positive', function() {
+				var name = document.getElementById('kiri-rename-name').value.trim();
+				if (!name) { kui.notify(_('Name must not be empty'), 'error'); return; }
+				api.rename(id, name).then(function() {
+					kui.closeModal();
+					kui.notify(_('Renamed'));
+					window.setTimeout(function() { window.location.reload(); }, 600);
+				}).catch(function(e) { kui.notify(_(e.message), 'error'); });
+			})
+		]);
+		kui.modal(_('Rename container'), [ form, foot ]);
+	}
+
 	function showFiles(path) {
 		var out = E('pre', { class: 'kiri-log' }, _('Reading...'));
 		var list = E('div', { class: 'kiri-card' });
@@ -505,7 +525,8 @@ function renderDetail(id) {
 
 		wrap.appendChild(E('div', { style: 'display:flex;flex-wrap:wrap;gap:8px;margin:14px 0' }, [
 			kui.button(_('Files'), 'cbi-button-neutral', function() { showFiles('/'); }),
-			kui.button(_('Adjust limits'), 'cbi-button-neutral', function() { showLimits(); })
+			kui.button(_('Adjust limits'), 'cbi-button-neutral', function() { showLimits(); }),
+			kui.button(_('Rename'), 'cbi-button-neutral', function() { showRename(); })
 		]));
 
 		var timer = window.setInterval(function() {

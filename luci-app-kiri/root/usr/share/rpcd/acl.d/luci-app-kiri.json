@@ -50,7 +50,8 @@
 					"compose_restart",
 					"compose_pull",
 					"compose_save",
-				"compose_create"
+				"compose_create",
+					"container_rename"
 				]
 			},
 			"uci": [

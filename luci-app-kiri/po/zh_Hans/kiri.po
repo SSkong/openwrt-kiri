@@ -110,6 +110,9 @@ msgstr "命令"
 msgid "Compose"
 msgstr "Compose"
 
+msgid "Container address pool"
+msgstr "容器地址池"
+
 msgid "Container created but failed to start: "
 msgstr "容器已创建，但启动失败："
 
@@ -124,6 +127,9 @@ msgstr "容器不存在"
 
 msgid "Container name is required"
 msgstr "容器名称不能为空"
+
+msgid "Container name"
+msgstr "容器名称"
 
 msgid "Container"
 msgstr "容器"
@@ -683,6 +689,15 @@ msgstr "删除卷 "
 msgid "Remove"
 msgstr "删除"
 
+msgid "Rename container"
+msgstr "重命名容器"
+
+msgid "Rename"
+msgstr "重命名"
+
+msgid "Renamed"
+msgstr "已重命名"
+
 msgid "Restart Engine"
 msgstr "重启引擎"
 
@@ -769,6 +784,9 @@ msgstr "停止"
 
 msgid "Storage Driver"
 msgstr "存储驱动"
+
+msgid "Subnet range new networks take their subnets from (private range, e.g. 172.16.0.0/12). Existing networks keep their addresses."
+msgstr "新网络分配的网段范围（私有网段，如 172.16.0.0/12）；已有网络保持原地址不变。"
 
 msgid "Subnet"
 msgstr "子网"

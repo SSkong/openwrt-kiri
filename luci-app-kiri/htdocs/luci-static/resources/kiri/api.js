@@ -30,6 +30,10 @@ const callUpdate = rpc.declare({
 	object: 'luci.kiri', method: 'update',
 	params: [ 'id', 'memory', 'cpus', 'pids' ], expect: { '': {} }
 });
+const callRename = rpc.declare({
+	object: 'luci.kiri', method: 'container_rename',
+	params: [ 'id', 'name' ], expect: { '': {} }
+});
 const callImages = rpc.declare({
 	object: 'luci.kiri', method: 'images', expect: { '': {} }
 });
@@ -140,6 +144,7 @@ return baseclass.extend({
 	stats: function(id) { return unwrap(callStats(id)); },
 	create: function(spec, start) { return unwrap(callCreate(spec, start ? '1' : '0')); },
 	action: action,
+	rename: function(id, name) { return unwrap(callRename(id, name || '')); },
 	update: function(id, memory, cpus, pids) { return unwrap(callUpdate(id, memory || '', cpus || '', pids || '')); },
 	images: function() { return unwrap(callImages()); },
 	pull: function(image, tag) { return unwrap(callPull(image, tag || 'latest')); },

@@ -43,7 +43,7 @@ openwrt-kiri/
 ## rpcd 方法一览
 
 `luci.kiri.status / containers / container / logs / stats / create / action /
-update / images / image_pull / image_remove / image_prune / networks /
+container_rename / update / images / image_pull / image_remove / image_prune / networks /
 network_create / network_remove / volumes / volume_create / volume_remove /
 volume_prune / df / settings_get / settings_set / doctor / service /
 set_enabled / audit_list / compose_projects / compose_services / compose_up /
@@ -54,10 +54,10 @@ compose_save / archive_list / events_tail`
 
 ## CI 编译（GitHub Actions）
 
-`.github/workflows/build-packages.yml` 使用 **OpenWrt 官方 SDK Docker 镜像**编译，不构建固件。
+`.github/workflows/build-packages.yml` 使用 **OpenWrt 官方 gh-action-sdk Action**（内部为 OpenWrt SDK Docker 镜像）编译，不构建固件。
 
-- **镜像**：`openwrt/sdk:x86_64-25.12.6` + `openwrt/sdk:mediatek-filogic-25.12.6`
-- **流程**：docker run → 复制包 → feeds update/install → defconfig → make compile
+- **镜像**：`ghcr.io/openwrt/sdk:x86_64-25.12.6` + `ghcr.io/openwrt/sdk:mediatek-filogic-25.12.6`
+- **流程**：gh-action-sdk（`ARCH` / `PACKAGES` / `NO_REFRESH_CHECK=1`）→ feeds → defconfig → 包 check/compile
 - **rust 适配**：CI 环境变量 unset（rust bootstrap 检测）+ `download-ci-llvm=false`（sed 修复 feeds 中的 rust Makefile）
 - **产物**：`.apk`（25.12 命名用连字符），收集到 Artifacts（保留 14 天）
 - **首轮**约 2.5h（rust/host 工具链在镜像内），后续 push 约 10-25 分钟
@@ -87,7 +87,7 @@ make package/luci-app-kiri/compile -j$(nproc) V=s
 - **默认 `enabled='0'`**：安装后需在 LuCI 设置页启用引擎
 - `kiri` 包依赖：kmod-veth、kmod-nft-core、kmod-nft-nat、kmod-nft-fib、kmod-nf-conntrack、kmod-nf-nat、firewall4、ca-bundle、libgcc1、docker-cli
 - `luci-app-kiri` 依赖：kiri、luci-base、ucode + ucode-mod-socket/fs/uci
-- 版本冻结在 kiri v0.3.2（2026-12-07）
+- 版本冻结在 kiri v0.3.4（2026-12-14）
 
 ## CLI 使用
 
@@ -106,6 +106,13 @@ curl --unix-socket /var/run/kiri/docker.sock http://d/_ping   # OK
 # 容器冒烟
 DOCKER_HOST=unix:///var/run/kiri/docker.sock docker run --rm alpine echo ok
 ```
+
+## 上游版本跟进（kiri v0.3.4）
+
+- **API 1.48**（Docker 28.0 兼容）；`kiri_http.uc` 前缀同步 `/v1.48`
+- **容器重命名**：`POST /containers/{id}/rename` → LuCI 详情页「重命名」按钮
+- **容器地址池**：`GET/PUT /kiri/addresses` → 设置页「容器地址池」字段（新网络网段范围，私有网段）
+- 其余 v0.3.3/v0.3.4 更新（插件平台、CRI v1、镜像仓库分组、Compose 变量）为桌面 UI/平台特性，不适用于 OpenWrt 包
 
 ## 已知设计取舍
 
